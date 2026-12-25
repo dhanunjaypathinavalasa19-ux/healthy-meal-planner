@@ -11,6 +11,9 @@ html,body{overflow-y:auto !important;height:auto !important}
 .main{overflow:visible !important;height:auto !important}
 .plan-table{width:100%;border-collapse:collapse;font-size:14px;min-width:1000px}
 .plan-table th,.plan-table td{padding:10px;border:1px solid #ddd}
+.plan-table details[open]{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,88vw);max-height:85vh;overflow-y:auto;background:white;border:2px solid #17406b;border-radius:16px;padding:16px;z-index:999;box-shadow:0 15px 45px rgba(0,0,0,.35);text-align:left;box-sizing:border-box}
+.plan-table details[open] summary{font-size:15px;margin-bottom:8px}
+.plan-table details[open] p{font-size:13px;line-height:1.6}
 @media (max-width:768px){
   .sidebar{display:none !important}
   .layout{display:block !important}
@@ -27,7 +30,7 @@ html,body{overflow-y:auto !important;height:auto !important}
 }
 </style>
 </head><body>
-<div class="layout">
+    <div class="layout">
 <aside class="sidebar">
 <h3>⭐ MENU</h3>
 <a href="/">🏠 Home - Dashboard</a>
@@ -60,8 +63,57 @@ html,body{overflow-y:auto !important;height:auto !important}
 <td>
 <b>{{ item.food.name }}</b>
 <p>💪 Protein: {{ item.food.protein }}g<br>🌾 Fiber: {{ item.food.fiber }}g<br>⏰ Time: {{ item.food.time }}</p>
-<details open>
+<details>
 <summary style="cursor:pointer;color:#17406b;font-weight:700">Details</summary>
+{% set n = item.food.name|lower %}
+{% set e = '🍛' %}
+{% if 'banana' in n %}{% set e = '🍌' %}
+{% elif 'apple' in n %}{% set e = '🍎' %}
+{% elif 'mango' in n %}{% set e = '🥭' %}
+{% elif 'orange' in n %}{% set e = '🍊' %}
+{% elif 'papaya' in n %}{% set e = '🍈' %}
+{% elif 'grapes' in n %}{% set e = '🍇' %}
+{% elif 'watermelon' in n %}{% set e = '🍉' %}
+{% elif 'guava' in n or 'pear' in n %}{% set e = '🍐' %}
+{% elif 'fruit' in n %}{% set e = '🍎' %}
+{% elif 'chicken' in n %}{% set e = '🍗' %}
+{% elif 'egg' in n %}{% set e = '🥚' %}
+{% elif 'fish' in n or 'prawn' in n %}{% set e = '🐟' %}
+{% elif 'paneer' in n %}{% set e = '🧀' %}
+{% elif 'idli' in n %}{% set e = '🍛' %}
+{% elif 'dosa' in n or 'pesarattu' in n or 'uttapam' in n %}{% set e = '🥞' %}
+{% elif 'vada' in n or 'bonda' in n %}{% set e = '🍩' %}
+{% elif 'upma' in n or 'poha' in n or 'pongal' in n %}{% set e = '🍚' %}
+{% elif 'biryani' in n or 'pulao' in n %}{% set e = '🍛' %}
+{% elif 'lemon rice' in n %}{% set e = '🍋' %}
+{% elif 'tomato rice' in n %}{% set e = '🍅' %}
+{% elif 'curd rice' in n %}{% set e = '🍚' %}
+{% elif 'rice' in n or 'khichdi' in n or 'sangati' in n %}{% set e = '🍚' %}
+{% elif 'roti' in n or 'chapati' in n or 'phulka' in n or 'paratha' in n or 'puri' in n %}{% set e = '🫓' %}
+{% elif 'bread' in n %}{% set e = '🍞' %}
+{% elif 'sandwich' in n %}{% set e = '🥪' %}
+{% elif 'samosa' in n %}{% set e = '🥟' %}
+{% elif 'salad' in n %}{% set e = '🥗' %}
+{% elif 'soup' in n or 'sambar' in n or 'rasam' in n or 'dal' in n %}{% set e = '🍲' %}
+{% elif 'juice' in n or 'smoothie' in n %}{% set e = '🧃' %}
+{% elif 'buttermilk' in n or 'milk' in n or 'curd' in n or 'yogurt' in n or 'lassi' in n %}{% set e = '🥛' %}
+{% elif 'tea' in n or 'coffee' in n %}{% set e = '☕' %}
+{% elif 'peanut' in n or 'groundnut' in n or 'nuts' in n or 'almond' in n or 'cashew' in n %}{% set e = '🥜' %}
+{% elif 'sprout' in n %}{% set e = '🌱' %}
+{% elif 'chana' in n or 'rajma' in n or 'beans' in n or 'moong' in n or 'soya' in n %}{% set e = '🫘' %}
+{% elif 'corn' in n %}{% set e = '🌽' %}
+{% elif 'sweet potato' in n %}{% set e = '🍠' %}
+{% elif 'potato' in n %}{% set e = '🥔' %}
+{% elif 'carrot' in n %}{% set e = '🥕' %}
+{% elif 'cucumber' in n %}{% set e = '🥒' %}
+{% elif 'greens' in n or 'palak' in n or 'spinach' in n %}{% set e = '🥬' %}
+{% elif 'oats' in n or 'porridge' in n or 'java' in n or 'ragi' in n %}{% set e = '🥣' %}
+{% elif 'curry' in n or 'fry' in n or 'sabzi' in n %}{% set e = '🍛' %}
+{% endif %}
+<div style="text-align:center;background:linear-gradient(135deg,#eaf3ff,#fff4e0);border-radius:12px;padding:14px;margin:5px 0 12px">
+<span style="font-size:54px">{{ e }}</span><br>
+<b style="font-size:18px;color:#17406b">{{ item.food.name }}</b>
+</div>
 <p><b>🧺 Ingredients:</b><br>{{ item.food.ingredients }}</p>
 <p><b>👩‍🍳 Preparation:</b><br>{{ item.food.preparation }}</p>
 <p style="color:green"><b>✅ Benefits:</b><br>{{ item.food.benefits }}</p>
@@ -78,8 +130,10 @@ html,body{overflow-y:auto !important;height:auto !important}
 </div>
 </main></div>
 <script>
-if (window.matchMedia('(max-width: 768px) and (pointer: coarse)').matches) {
-  document.querySelectorAll('details').forEach(d => d.removeAttribute('open'));
-}
+document.addEventListener('click', function(e){
+  document.querySelectorAll('details[open]').forEach(function(d){
+    if(!d.contains(e.target)){ d.removeAttribute('open'); }
+  });
+});
 </script>
 </body></html>
