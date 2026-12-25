@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthy Meal Planner for Children & Teens</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h3>⭐ MENU</h3>
+    <a href="#">🏠 Home - Dashboard</a>
+    <a href="#plan-form">📅 Weekly Plan</a>
+    <a href="#plan-form">👧🧑 Age Groups</a>
+    <a href="#plan-form">🥗 Veg / Non-Veg</a>
+    <a href="#plan-form">💪 Protein & Fiber</a>
+    <a href="#plan-form">✅ Benefits</a>
+    <div class="side-bottom"><p>👤 Dhanunjay</p><p>📍 KPHB, Hyderabad</p></div>
+  </aside>
+  <main class="main">
+    <section class="hero">
+      <div><h1>Healthy Meal<br>Planner</h1><div class="hero-icon">🥗</div></div>
+      <div class="hero-imgs">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600" alt="Meal plate">
+        <div class="small-imgs">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400" alt="Salad">
+          <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400" alt="Food">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400" alt="Bowl">
+        </div>
+      </div>
+    </section>
+    <h2 class="page-title">Healthy Meal Planner for Children & Teens</h2>
+    <form method="POST" class="card" id="plan-form">
+      <h2 class="details-title">Child / Teen Details</h2>
+      <div class="form-grid">
+        <div class="box pink">
+          <img src="https://www.grsa.com.br/wp-content/uploads/2025/11/alimentacao-e-desempenho-escolar-relacao.jpg" alt="Children eating" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid white">
+          <label style="margin-top:12px">Age Group</label>
+          <select name="age_group">{% for age in age_groups %}<option>{{ age }}</option>{% endfor %}</select>
+        </div>
+        <div class="box green">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=300&fit=crop" alt="Food bowl" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid white">
+          <label style="margin-top:12px">Food Type</label>
+          <select name="food_type"><option>Veg</option><option>Non-Veg</option></select>
+        </div>
+        <div class="box purple">
+          <div style="width:76px;height:76px;margin:0 auto;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;font-size:36px">⭐</div>
+          <label style="margin-top:12px">Preference</label>
+          <select name="preference"><option>Budget Friendly</option><option>Normal Healthy</option><option>Modern / High Protein</option></select>
+        </div>
+      </div>
+      <button type="submit">Generate Weekly Plan 🚀</button>
+    </form>
+    <section class="stats">
+      <div class="stat-card"><h4>📅 Total Plan</h4><div class="circle">7<small>Days Plan</small></div><p style="text-align:center">Ages 1 to 18 Years</p></div>
+      <div class="stat-card"><h4>🍽️ Menu</h4><p>🥞 Breakfast</p><p>🍛 Lunch</p><p>🍎 Snacks</p><p>🌙 Dinner</p></div>
+      <div class="stat-card"><h4>⚡ Quick Info</h4><p>💪 Protein</p><p>🌾 Fiber</p><p>🧺 Ingredients</p><p>👩‍🍳 Preparation</p></div>
+    </section>
+    {% if plan %}
+    <div class="card"><h2>📅 Weekly Plan for {{ selected.age_group }}</h2>
+      <p><b>Portion:</b> {{ selected.rule.portion }} | <b>Spice:</b> {{ selected.rule.spice }} | <b>Texture:</b> {{ selected.rule.texture }}</p>
+      <p><b>Focus:</b> {{ selected.rule.focus }}</p></div>
+    <section class="week-grid">
+    {% for day in plan %}
+    <div class="day"><h3>{{ day.day }}</h3>
+      {% for item in day.meals %}
+      <div class="meal"><h4>{{ item.meal }}: {{ item.food.name }}</h4>
+        <p>💪 Protein: {{ item.food.protein }}g | 🌾 Fiber: {{ item.food.fiber }}g | ⏰ Time: {{ item.food.time }}</p>
+        <p><b>🧺 Ingredients:</b> {{ item.food.ingredients }}</p>
+        <p><b>👩‍🍳 Preparation:</b> {{ item.food.preparation }}</p>
+        <p class="benefits"><b>✅ Benefits:</b> {{ item.food.benefits }}</p>
+        <p class="side"><b>⚠️ Side Effects:</b> {{ item.food.side_effects }}</p></div>
+      {% endfor %}
+      <p class="total">Total: Protein {{ day.protein }}g, Fiber {{ day.fiber }}g</p></div>
+    {% endfor %}
+    </section>
+    {% endif %}
+  </main>
+</div>
+</body>
+</html>
