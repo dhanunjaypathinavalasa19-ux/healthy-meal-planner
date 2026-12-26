@@ -43,20 +43,32 @@ button:hover { background: #255a91; }
 .total { text-align: center; background: #edf2ef; padding: 9px; border-radius: 9px; font-weight: 700; color: #102a43; font-size: 13px; }
 
 @media (max-width: 768px) {
+  table {
+    display: block !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    width: 100% !important;
+  }
+
   table th, table td {
-    padding: 6px 4px !important;
+    min-width: 115px !important;
+    padding: 8px 7px !important;
     font-size: 12px !important;
+    vertical-align: top;
   }
 
   table td:first-child,
   table th:first-child {
+    min-width: 86px !important;
     white-space: nowrap !important;
-    min-width: 72px !important;
     font-weight: bold;
   }
 
   table th:nth-child(6),
-  table th:nth-child(7) {
+  table td:nth-child(6),
+  table th:nth-child(7),
+  table td:nth-child(7) {
+    min-width: 72px !important;
     white-space: nowrap !important;
   }
 }
