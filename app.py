@@ -58,27 +58,27 @@ HIGH_PROTEIN_NONVEG = {
 }
 
 INFO = {
-"egg": (13,1,"15 mins","Eggs, onion, tomato, turmeric, salt, oil","Boil or cook eggs well with onion and tomato. Serve hot.","High protein, brain and muscle growth","Too much egg daily may cause gas"),
-"omelette": (13,1,"15 mins","Eggs, vegetables, onion, salt, oil","Beat eggs with vegetables and cook well on both sides.","High protein and vitamins","Use less oil"),
-"chicken": (24,2,"35 mins","Chicken, onion, tomato, ginger, garlic, turmeric","Cook chicken fully with onion, tomato and mild spices.","Very high protein, strength and growth","Avoid excess oil and very spicy curry"),
-"fish": (22,1,"25 mins","Fish, turmeric, tomato, onion, curry leaves, rice","Cook fish gently in tomato curry till soft. Remove bones for kids.","Protein and omega-3 for brain","Check bones carefully"),
-"paneer": (16,3,"20 mins","Paneer, tomato, capsicum, turmeric, chapati/rice","Cook paneer with vegetables and mild masala.","Protein and calcium for bones","Too much paneer may feel heavy"),
-"sprouts": (10,7,"10 mins","Sprouted moong/chana, onion, tomato, lemon","Mix sprouts with vegetables and lemon. Steam lightly for kids.","Protein, fiber and vitamins","Raw sprouts may cause gas"),
-"rajma": (13,9,"40 mins","Rice, rajma, onion, tomato, ginger","Soak rajma overnight, pressure cook soft and make curry.","High fiber and plant protein","May cause gas, soak well"),
-"chana": (12,10,"35 mins","Chana, onion, tomato, turmeric","Soak chana overnight and cook soft. Roasted chana can be eaten as snack.","Protein, fiber and long energy","May cause gas"),
-"pesarattu": (11,6,"20 mins","Green moong, ginger, curd","Soak moong, grind batter and make pesarattu on tawa.","High protein and fiber","May cause gas if eaten too much"),
-"dal": (11,6,"25 mins","Rice, dal, vegetables, turmeric, ghee/oil","Pressure cook dal soft, add vegetables and tempering.","Protein, fiber and easy digestion","Dal may cause gas if not cooked well"),
-"sambar": (9,5,"25 mins","Toor dal, vegetables, tamarind, sambar powder","Cook dal and vegetables, add tamarind and boil well.","Protein, fiber and vitamins","Keep spice low for small kids"),
-"khichdi": (9,5,"25 mins","Rice, moong dal, vegetables, turmeric, ghee","Cook rice, dal and vegetables together till soft.","Light food, protein and fiber","Soft khichdi is best for small kids"),
-"oats": (9,6,"10 mins","Oats, milk, banana/nuts","Boil milk, add oats and cook 3 to 5 minutes.","Fiber, energy and good digestion","Too much oats may cause bloating"),
-"chapati": (9,6,"20 mins","Wheat flour, dal/vegetables","Make soft chapatis and serve with curry.","Fiber and steady energy","Make chapati soft for kids"),
+"egg": (14,1,"15 mins","Eggs, onion, tomato, turmeric, salt, oil","Boil or cook eggs well with onion and tomato. Serve hot.","High protein, brain and muscle growth","Too much egg daily may cause gas"),
+"omelette": (14,1,"15 mins","Eggs, vegetables, onion, salt, oil","Beat eggs with vegetables and cook well on both sides.","High protein and vitamins","Use less oil"),
+"chicken": (26,2,"35 mins","Chicken, onion, tomato, ginger, garlic, turmeric","Cook chicken fully with onion, tomato and mild spices.","Very high protein, strength and growth","Avoid excess oil and very spicy curry"),
+"fish": (24,1,"25 mins","Fish, turmeric, tomato, onion, curry leaves, rice","Cook fish gently in tomato curry till soft. Remove bones for kids.","Protein and omega-3 for brain","Check bones carefully"),
+"paneer": (18,3,"20 mins","Paneer, tomato, capsicum, turmeric, chapati/rice","Cook paneer with vegetables and mild masala.","Protein and calcium for bones","Too much paneer may feel heavy"),
+"sprouts": (11,7,"10 mins","Sprouted moong/chana, onion, tomato, lemon","Mix sprouts with vegetables and lemon. Steam lightly for kids.","Protein, fiber and vitamins","Raw sprouts may cause gas"),
+"rajma": (14,9,"40 mins","Rice, rajma, onion, tomato, ginger","Soak rajma overnight, pressure cook soft and make curry.","High fiber and plant protein","May cause gas, soak well"),
+"chana": (13,10,"35 mins","Chana, onion, tomato, turmeric","Soak chana overnight and cook soft. Roasted chana can be eaten as snack.","Protein, fiber and long energy","May cause gas"),
+"pesarattu": (12,6,"20 mins","Green moong, ginger, curd","Soak moong, grind batter and make pesarattu on tawa.","High protein and fiber","May cause gas if eaten too much"),
+"dal": (12,6,"25 mins","Rice, dal, vegetables, turmeric, ghee/oil","Pressure cook dal soft, add vegetables and tempering.","Protein, fiber and easy digestion","Dal may cause gas if not cooked well"),
+"sambar": (10,5,"25 mins","Toor dal, vegetables, tamarind, sambar powder","Cook dal and vegetables, add tamarind and boil well.","Protein, fiber and vitamins","Keep spice low for small kids"),
+"khichdi": (10,5,"25 mins","Rice, moong dal, vegetables, turmeric, ghee","Cook rice, dal and vegetables together till soft.","Light food, protein and fiber","Soft khichdi is best for small kids"),
+"oats": (10,6,"10 mins","Oats, milk, banana/nuts","Boil milk, add oats and cook 3 to 5 minutes.","Fiber, energy and good digestion","Too much oats may cause bloating"),
+"chapati": (10,6,"20 mins","Wheat flour, dal/vegetables","Make soft chapatis and serve with curry.","Fiber and steady energy","Make chapati soft for kids"),
 "curd": (8,2,"10 mins","Curd, rice/fruit, vegetables","Serve fresh curd with rice or fruit.","Good for stomach and calcium","Avoid at night if cold/cough"),
 "idli": (7,3,"20 mins","Idli batter, sambar/curd","Steam idlis soft for 10 to 12 minutes.","Easy digestion and energy","Use fresh batter"),
 "dosa": (7,3,"15 mins","Dosa batter, sambar/chutney, oil","Make dosa on hot tawa with little oil.","Energy and easy to eat","Avoid too much oil"),
 "ragi": (7,5,"15 mins","Ragi flour, milk/water, curd","Cook ragi without lumps or make ragi dosa.","Calcium and iron for bones","Drink enough water"),
 "upma": (7,4,"15 mins","Rava, vegetables, curry leaves","Roast rava and cook with vegetables and hot water.","Energy and vegetables","Keep soft for small kids"),
 "poha": (6,3,"12 mins","Poha, onion, peanuts, turmeric, lemon","Wash poha and cook with onion and turmeric.","Light breakfast and iron","Do not soak poha long"),
-"peanuts": (9,3,"5 mins","Roasted peanuts","Serve small quantity. Powder it for small kids.","Protein and healthy fats","Whole peanuts not safe for very small kids"),
+"peanuts": (7,3,"5 mins","Roasted peanuts","Serve small quantity. Powder it for small kids.","Protein and healthy fats","Whole peanuts not safe for very small kids"),
 "bread": (10,4,"10 mins","Whole wheat bread, peanut butter/eggs","Toast bread lightly and serve hot.","Energy and protein","Choose whole wheat bread"),
 "toast": (10,4,"10 mins","Whole wheat bread, peanut butter/eggs","Toast bread lightly and serve hot.","Energy and protein","Choose whole wheat bread"),
 "corn": (5,4,"15 mins","Sweet corn, salt, lemon","Boil corn well, add little salt and lemon.","Fiber and energy","Chew well"),
@@ -90,7 +90,6 @@ INFO = {
 "papaya": (2,3,"5 mins","Papaya","Peel and cut soft papaya into pieces.","Good digestion and vitamins","Use ripe papaya"),
 }
 
-# Kothadhi: quantity, 9-13 Years base. Age batti maruthundhi.
 QTY = {
 "egg": [("Eggs",2,"pcs"),("Onion",0.5,""),("Tomato",1,""),("Oil",1,"tsp")],
 "omelette": [("Eggs",2,"pcs"),("Vegetables",0.5,"cup"),("Onion",0.5,""),("Oil",1,"tsp")],
@@ -124,23 +123,27 @@ QTY = {
 "papaya": [("Papaya",1,"cup")],
 }
 
-AGE_FACTOR = {"1-3 Years":0.6,"4-8 Years":0.8,"9-13 Years":1.0,"14-18 Years":1.2,"19-25 Years":1.4}
+# Age batti quantity. 9-13 Years base.
+AGE_FACTOR = {"1-3 Years":0.5,"4-8 Years":0.7,"9-13 Years":1.0,"14-18 Years":1.3,"19-25 Years":1.5}
+# Normal vallaki rojuki kavalsina protein, ICMR base
+PROTEIN_TARGET = {"1-3 Years":13,"4-8 Years":20,"9-13 Years":35,"14-18 Years":50,"19-25 Years":50}
+# Modern, chinna pillalaki age batti eh. Weight adagamu.
+MODERN_KIDS_TARGET = {"1-3 Years":16,"4-8 Years":26,"9-13 Years":45}
 DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
 MEALS = ["Breakfast","Lunch","Evening Snack","Dinner"]
 
-# Kothadhi: 1 1/2, 1/2 ala chupinchadaniki
 def format_qty(value):
     value = round(value * 4) / 4
-    if value == int(value):
-        return str(int(value))
-    return str(value).replace("0.25","1/4").replace("0.5","1/2").replace("0.75","3/4").replace("1.25","1 1/4").replace("1.5","1 1/2").replace("1.75","1 3/4")
+    whole = int(value)
+    part = {0:"",0.25:"1/4",0.5:"1/2",0.75:"3/4"}[round(value - whole, 2)]
+    if whole and part:
+        return str(whole) + " " + part
+    return str(whole) if whole else part
 
-# Kothadhi: pcs full number, cup fraction
 def ingredients_with_qty(key, factor):
     import re
-    items = QTY.get(key, [])
     parts = []
-    for name, qty, unit in items:
+    for name, qty, unit in QTY.get(key, []):
         if unit == "g":
             parts.append(name + " " + str(int(round(qty * factor / 10) * 10)) + unit)
         elif "/" in unit:
@@ -162,10 +165,9 @@ def make_soft(name):
         name = name.replace(old, new)
     return name
 
-def make_food(name, age_group):
+def make_food(name, factor):
     key = next((k for k in INFO if k in name.lower()), "dal")
     protein, fiber, time, ingredients, preparation, benefits, side = INFO[key]
-    factor = AGE_FACTOR[age_group]
     return {"name": name, "protein": round(protein * factor), "fiber": round(fiber * factor),
     "time": time, "ingredients": ingredients_with_qty(key, factor), "preparation": preparation,
     "benefits": benefits, "side_effects": side}
@@ -179,7 +181,31 @@ def plan_page():
     age_group = request.form.get("age_group", AGE_GROUPS[0])
     food_type = request.form.get("food_type", "Veg")
     preference = request.form.get("preference", "Normal Healthy")
-    selected = {"age_group": age_group, "food_type": food_type, "preference": preference, "rule": RULES[age_group]}
+    activity = request.form.get("activity", "Active / Weight Loss")
+    try:
+        weight = float(request.form.get("weight") or 60)
+    except ValueError:
+        weight = 60
+    weight = min(max(weight, 30), 120)
+
+    factor = AGE_FACTOR[age_group]
+    protein_target = PROTEIN_TARGET[age_group]
+
+    # Modern ki matrame weight batti. Chinna pillalaki age batti.
+    if preference == "Modern / High Protein":
+        if age_group in MODERN_KIDS_TARGET:
+            protein_target = MODERN_KIDS_TARGET[age_group]
+            factor = factor * 1.1
+        elif activity == "Gym / Muscle Build":
+            protein_target = round(weight * 1.7)
+            factor = factor * 1.2
+        else:
+            protein_target = round(weight * 1.2)
+            factor = factor * 1.05
+
+    selected = {"age_group": age_group, "food_type": food_type, "preference": preference,
+    "activity": activity, "weight": weight, "protein_target": protein_target,
+    "rule": RULES[age_group]}
     plan = []
     for day_no, day_name in enumerate(DAYS):
         meals = []
@@ -198,10 +224,13 @@ def plan_page():
                     food_name = NORMAL_NONVEG[age_group].get((day_no, meal_no), food_name)
             if age_group == "1-3 Years":
                 food_name = make_soft(food_name)
-            meals.append({"meal": meal_name, "food": make_food(food_name, age_group)})
+            meals.append({"meal": meal_name, "food": make_food(food_name, factor)})
         plan.append({"day": day_name, "meals": meals,
         "protein": sum(m["food"]["protein"] for m in meals),
         "fiber": sum(m["food"]["fiber"] for m in meals)})
+
+    selected["avg_protein"] = round(sum(d["protein"] for d in plan) / len(plan))
+    selected["protein_gap"] = max(0, protein_target - selected["avg_protein"])
     return render_template("plan.html", age_groups=AGE_GROUPS, plan=plan, selected=selected)
 
 if __name__ == "__main__":
