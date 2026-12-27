@@ -2,6 +2,11 @@ from flask import Flask, render_template, request, send_file
 from io import BytesIO
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib import colors
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.units import mm
+from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer, PageBreak
 
 LAST_PLAN = None
 LAST_SELECTED = None
@@ -293,12 +298,10 @@ def plan_page():
     except ValueError:
         weight = 60
     weight = min(max(weight, 30), 120)
-
     factor = AGE_FACTOR[age_group]
     protein_target = PROTEIN_TARGET[age_group]
     is_adult = age_group in ("14-18 Years", "19-25 Years")
     is_gym = preference == "Modern / High Protein" and is_adult and activity == "Gym / Muscle Build"
-
     if preference == "Modern / High Protein":
         if age_group in MODERN_KIDS_TARGET:
             protein_target = MODERN_KIDS_TARGET[age_group]
@@ -306,7 +309,6 @@ def plan_page():
             protein_target = round(weight * 1.7)
         else:
             protein_target = round(weight * 1.2)
-
     week_names = []
     for day_no in range(7):
         day_names = []
@@ -329,11 +331,9 @@ def plan_page():
                 food_name = make_soft(food_name)
             day_names.append(food_name)
         week_names.append(day_names)
-
     if preference == "Modern / High Protein":
         avg_base = sum(base_protein(n) for day in week_names for n in day) / 7
         factor = min(max(protein_target / avg_base, 0.35), 2.2)
-
     selected = {"age_group": age_group, "food_type": food_type, "preference": preference,
     "activity": activity, "weight": weight, "protein_target": protein_target,
     "fiber_target": FIBER_TARGET[age_group], "rule": RULES[age_group]}
@@ -345,7 +345,6 @@ def plan_page():
         plan.append({"day": day_name, "meals": meals,
         "protein": sum(m["food"]["protein"] for m in meals),
         "fiber": sum(m["food"]["fiber"] for m in meals)})
-
     selected["avg_protein"] = round(sum(d["protein"] for d in plan) / len(plan))
     selected["avg_fiber"] = round(sum(d["fiber"] for d in plan) / len(plan))
     selected["protein_gap"] = max(0, protein_target - selected["avg_protein"])
@@ -354,30 +353,81 @@ def plan_page():
     LAST_PLAN, LAST_SELECTED = plan, selected
     return render_template("plan.html", age_groups=AGE_GROUPS, plan=plan, selected=selected)
 
+@app.route("/download-pdf")
+def download_pdf():
+    if not LAST_PLAN:
+        return "First plan generate cheyyandi", 400
+    day = request.args.get("day", "All Days")
+    plan_data = LAST_PLAN if day == "All Days" else [d for d in LAST_PLAN if d["day"] == day]
+    if not plan_data:
+        return "Day kanipinchaledhu", 400
+    output = BytesIO()
+    doc = SimpleDocTemplate(output, pagesize=landscape(A4), leftMargin=10*mm, rightMargin=10*mm, topMargin=12*mm, bottomMargin=12*mm)
+    title_style = ParagraphStyle("title", fontName="Helvetica-Bold", fontSize=16, leading=20, spaceAfter=4, textColor=colors.HexColor("#17406b"))
+    head_style = ParagraphStyle("head", fontName="Helvetica-Bold", fontSize=10, textColor=colors.white, alignment=1)
+    cell = ParagraphStyle("cell", fontName="Helvetica", fontSize=9, leading=12)
+    small = ParagraphStyle("small", fontName="Helvetica", fontSize=8, leading=10)
+    story = [Paragraph("Weekly Food Plan" if day == "All Days" else day + " Food Plan", title_style),
+             Paragraph(f"{LAST_SELECTED['age_group']} | {LAST_SELECTED['food_type']} | {LAST_SELECTED['preference']}", cell),
+             Spacer(1, 6*mm)]
+    rows = [[Paragraph(h, head_style) for h in ["Day","Breakfast","Lunch","Snack","Dinner","Total Protein","Total Fiber"]]]
+    for d in plan_data:
+        row = [Paragraph("<b>" + d["day"] + "</b>", cell)]
+        for m in d["meals"]:
+            f = m["food"]
+            row.append(Paragraph(f"<b>{f['name']}</b><br/>Protein: {f['protein']}g<br/>Fiber: {f['fiber']}g<br/>Time: {f['time']}", cell))
+        row += [Paragraph(f"<b>{d['protein']}g</b>", cell), Paragraph(f"<b>{d['fiber']}g</b>", cell)]
+        rows.append(row)
+    table = Table(rows, colWidths=[28*mm,52*mm,52*mm,42*mm,52*mm,25*mm,25*mm], repeatRows=1)
+    table.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#17406b")), ("GRID", (0,0), (-1,-1), 0.5, colors.HexColor("#dddddd")), ("VALIGN", (0,0), (-1,-1), "TOP"), ("TOPPADDING", (0,0), (-1,-1), 6), ("BOTTOMPADDING", (0,0), (-1,-1), 6)]))
+    story += [table, PageBreak(), Paragraph("Food Details", title_style), Spacer(1, 5*mm)]
+    rows2 = [[Paragraph(h, head_style) for h in ["Day","Meal","Food","Ingredients","Preparation","Benefits","Side Effects"]]]
+    for d in plan_data:
+        for m in d["meals"]:
+            f = m["food"]
+            rows2.append([Paragraph(x, small) for x in [d["day"], m["meal"], f["name"], f["ingredients"], f["preparation"], f["benefits"], f["side_effects"]]])
+    table2 = Table(rows2, colWidths=[24*mm,24*mm,38*mm,55*mm,60*mm,40*mm,35*mm], repeatRows=1)
+    table2.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#17406b")), ("GRID", (0,0), (-1,-1), 0.5, colors.HexColor("#dddddd")), ("VALIGN", (0,0), (-1,-1), "TOP"), ("TOPPADDING", (0,0), (-1,-1), 5), ("BOTTOMPADDING", (0,0), (-1,-1), 5)]))
+    story.append(table2)
+    doc.build(story)
+    output.seek(0)
+    name = "weekly_food_plan.pdf" if day == "All Days" else day.lower() + "_food_plan.pdf"
+    return send_file(output, as_attachment=True, download_name=name, mimetype="application/pdf")
+
 @app.route("/download")
 def download_excel():
     if not LAST_PLAN:
         return "First plan generate cheyyandi", 400
+    day = request.args.get("day", "All Days")
+    if day == "All Days":
+        plan_to_download = LAST_PLAN
+        title = "Weekly Food Plan"
+        file_name = "weekly_food_plan.xlsx"
+    else:
+        plan_to_download = [d for d in LAST_PLAN if d["day"] == day]
+        title = day + " Food Plan"
+        file_name = day.lower() + "_food_plan.xlsx"
+    if not plan_to_download:
+        return "Day kanipinchaledhu", 400
     wb = Workbook()
-    green = PatternFill("solid", fgColor="1B7A43")
-    light = PatternFill("solid", fgColor="E8F5E9")
+    blue = PatternFill("solid", fgColor="2563EB")
+    light = PatternFill("solid", fgColor="DBEAFE")
     white_bold = Font(bold=True, color="FFFFFF")
     bold = Font(bold=True)
     thin = Border(*[Side(style="thin", color="BDBDBD")] * 4)
     wrap = Alignment(wrap_text=True, vertical="center")
-
     ws = wb.active
-    ws.title = "Weekly Plan"
+    ws.title = "Food Plan"
     ws.merge_cells("A1:G1")
-    ws["A1"] = "Weekly Food Plan"
-    ws["A1"].font = Font(bold=True, size=16, color="1B7A43")
+    ws["A1"] = title
+    ws["A1"].font = Font(bold=True, size=16, color="2563EB")
     ws["A2"] = f"{LAST_SELECTED['age_group']} | {LAST_SELECTED['food_type']} | {LAST_SELECTED['preference']}"
     headers = ["Day", "Breakfast", "Lunch", "Evening Snack", "Dinner", "Protein (g)", "Fiber (g)"]
     for col, h in enumerate(headers, 1):
         c = ws.cell(row=4, column=col, value=h)
-        c.font, c.fill, c.alignment, c.border = white_bold, green, wrap, thin
-    for r, day in enumerate(LAST_PLAN, 5):
-        values = [day["day"]] + [m["food"]["name"] for m in day["meals"]] + [day["protein"], day["fiber"]]
+        c.font, c.fill, c.alignment, c.border = white_bold, blue, wrap, thin
+    for r, day_data in enumerate(plan_to_download, 5):
+        values = [day_data["day"]] + [m["food"]["name"] for m in day_data["meals"]] + [day_data["protein"], day_data["fiber"]]
         for col, v in enumerate(values, 1):
             c = ws.cell(row=r, column=col, value=v)
             c.alignment, c.border = wrap, thin
@@ -386,18 +436,16 @@ def download_excel():
         ws.row_dimensions[r].height = 45
     for col, w in zip("ABCDEFG", [14, 28, 28, 24, 28, 12, 12]):
         ws.column_dimensions[col].width = w
-
     ws2 = wb.create_sheet("Food Details")
     headers2 = ["Day", "Meal", "Food", "Protein (g)", "Fiber (g)", "Time", "Ingredients", "Preparation", "Benefits", "Side Effects"]
     for col, h in enumerate(headers2, 1):
         c = ws2.cell(row=1, column=col, value=h)
-        c.font, c.fill, c.alignment, c.border = white_bold, green, wrap, thin
+        c.font, c.fill, c.alignment, c.border = white_bold, blue, wrap, thin
     r = 2
-    for day in LAST_PLAN:
-        for m in day["meals"]:
+    for day_data in plan_to_download:
+        for m in day_data["meals"]:
             f = m["food"]
-            values = [day["day"], m["meal"], f["name"], f["protein"], f["fiber"], f["time"],
-                      f["ingredients"], f["preparation"], f["benefits"], f["side_effects"]]
+            values = [day_data["day"], m["meal"], f["name"], f["protein"], f["fiber"], f["time"], f["ingredients"], f["preparation"], f["benefits"], f["side_effects"]]
             for col, v in enumerate(values, 1):
                 c = ws2.cell(row=r, column=col, value=v)
                 c.alignment, c.border = wrap, thin
@@ -406,12 +454,10 @@ def download_excel():
     for col, w in zip("ABCDEFGHIJ", [13, 15, 30, 11, 11, 10, 45, 50, 35, 35]):
         ws2.column_dimensions[col].width = w
     ws2.freeze_panes = "A2"
-
     output = BytesIO()
     wb.save(output)
     output.seek(0)
-    return send_file(output, as_attachment=True, download_name="weekly_food_plan.xlsx",
-                     mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    return send_file(output, as_attachment=True, download_name=file_name, mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 if __name__ == "__main__":
     app.run(debug=True)
