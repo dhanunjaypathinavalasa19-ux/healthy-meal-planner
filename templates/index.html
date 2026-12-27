@@ -9,6 +9,8 @@
 html,body{overflow-y:auto !important;height:auto !important}
 .layout{height:auto !important}
 .main{overflow:visible !important;height:auto !important}
+#modern-box{display:none;margin-top:15px}
+#modern-box input,#modern-box select{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:8px;font-size:16px}
 
 @media (max-width:768px){
 *{box-sizing:border-box !important}
@@ -61,7 +63,7 @@ button{width:100% !important;padding:15px !important}
 <div class="box pink">
 <img src="https://www.grsa.com.br/wp-content/uploads/2025/11/alimentacao-e-desempenho-escolar-relacao.jpg" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid white">
 <label style="margin-top:12px">Age Group</label>
-<select name="age_group">{% for age in age_groups %}<option>{{ age }}</option>{% endfor %}</select>
+<select name="age_group" id="age_group">{% for age in age_groups %}<option>{{ age }}</option>{% endfor %}</select>
 </div>
 <div class="box green">
 <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=300&fit=crop" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid white">
@@ -73,13 +75,41 @@ button{width:100% !important;padding:15px !important}
 <div class="box purple">
 <div style="width:76px;height:76px;margin:0 auto;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;font-size:36px">⭐</div>
 <label style="margin-top:12px">Preference</label>
-<select name="preference">
+<select name="preference" id="preference">
 <option>Budget Friendly</option>
 <option>Normal Healthy</option>
 <option>Modern / High Protein</option>
 </select></div>
 </div>
+
+<div id="modern-box" class="box purple">
+<label>Your Weight (kg)</label>
+<input type="number" name="weight" min="30" max="120" step="1" placeholder="Example: 60">
+<label style="margin-top:15px;display:block">Activity</label>
+<select name="activity">
+<option>Active / Weight Loss</option>
+<option>Gym / Muscle Build</option>
+</select>
+<p style="margin-top:10px">Protein will be calculated from your weight.</p>
+</div>
+
 <button type="submit">Generate Weekly Plan 🚀</button>
 </form>
 </main></div>
+
+<script>
+function showModernBox(){
+  var age = document.getElementById("age_group").value;
+  var pref = document.getElementById("preference").value;
+  var box = document.getElementById("modern-box");
+  if(pref === "Modern / High Protein" && (age === "14-18 Years" || age === "19-25 Years")){
+    box.style.display = "block";
+  } else {
+    box.style.display = "none";
+  }
+}
+document.getElementById("age_group").addEventListener("change", showModernBox);
+document.getElementById("preference").addEventListener("change", showModernBox);
+showModernBox();
+</script>
 </body></html>
