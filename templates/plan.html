@@ -21,27 +21,19 @@ html,body{overflow-y:auto !important;height:auto !important}
 #day-plan{scroll-margin-top:20px}
 .footer{text-align:center;padding:22px 10px 28px;color:#17406b}
 .footer p{margin:3px 0}
-.day-short{display:none}
 @media (max-width:768px){
   .sidebar{display:none !important}
   .layout{display:block !important}
-  .main{width:100% !important;padding:6px !important;box-sizing:border-box}
-  .card{padding:8px !important}
-  .card h2{font-size:17px}
+  .main{width:100% !important;padding:8px !important;box-sizing:border-box}
+  .card{padding:10px !important}
+  .card h2{font-size:20px}
   .card p{font-size:13px}
   .table-wrap{overflow-x:visible !important}
-  .plan-table{min-width:0 !important;width:100% !important;table-layout:fixed;font-size:9.5px;line-height:1.35}
-  .plan-table th{font-size:9px;padding:6px 2px;text-align:center;word-break:normal;overflow-wrap:normal}
-  .plan-table td{padding:4px 3px;word-break:normal;overflow-wrap:normal}
-  .plan-table td p{font-size:8.5px;margin:2px 0}
-  .plan-table summary{font-size:9px}
-  .day-full{display:none}
-  .day-short{display:inline}
-  .plan-table td:first-child{white-space:nowrap;text-align:center}
-  .plan-table td:nth-child(6),.plan-table td:nth-child(7){text-align:center;white-space:nowrap}
-  .plan-table col:nth-child(1){width:9%}
-  .plan-table col:nth-child(2),.plan-table col:nth-child(3),.plan-table col:nth-child(4),.plan-table col:nth-child(5){width:18.5%}
-  .plan-table col:nth-child(6),.plan-table col:nth-child(7){width:8.5%}
+  .plan-table{min-width:0 !important;width:100% !important;table-layout:fixed;font-size:11px;line-height:1.35}
+  .plan-table th{font-size:10px;padding:6px 3px;word-wrap:break-word}
+  .plan-table td{padding:6px 3px;word-wrap:break-word;overflow-wrap:break-word}
+  .plan-table td p{font-size:10px;margin:4px 0}
+  .plan-table summary{font-size:11px}
 }
 </style>
 </head><body>
@@ -64,6 +56,7 @@ html,body{overflow-y:auto !important;height:auto !important}
 <p><b>Food Type:</b> {{ selected.food_type }} | <b>Preference:</b> {{ selected.preference }}</p>
 <p><b>Portion:</b> {{ selected.rule.portion }} | <b>Spice:</b> {{ selected.rule.spice }} | <b>Texture:</b> {{ selected.rule.texture }}</p>
 <p><b>Focus:</b> {{ selected.rule.focus }}</p>
+
 <div class="protein-box">
 <p><b>💪 Daily Protein Target:</b> {{ selected.protein_target }}g</p>
 <p><b>🥗 This Plan Gives:</b> {{ selected.avg_protein }}g per day (average)</p>
@@ -81,6 +74,7 @@ html,body{overflow-y:auto !important;height:auto !important}
 <p style="color:green"><b>✅ Your protein target is covered in this plan.</b></p>
 {% endif %}
 </div>
+
 <p id="day-plan" style="margin:16px 0 4px"><b>📅 Day Plan:</b>
 <select class="day-select" onchange="showDay(this.value)">
 <option value="All Days">All Days</option>
@@ -92,7 +86,9 @@ html,body{overflow-y:auto !important;height:auto !important}
 <option value="Saturday">Saturday</option>
 <option value="Sunday">Sunday</option>
 </select></p>
+
 <a id="downloadBtn" class="download-btn" href="/download-pdf?day=All%20Days">⬇️ Download PDF</a>
+
 <div class="table-wrap" style="overflow-x:auto;margin-top:18px">
 <table class="plan-table">
 <colgroup>
@@ -103,7 +99,7 @@ html,body{overflow-y:auto !important;height:auto !important}
 </tr>
 {% for day in plan %}
 <tr class="day-row" data-day="{{ day.day }}" style="vertical-align:top">
-<td><b><span class="day-full">{{ day.day }}</span><span class="day-short">{{ day.day[:3] }}</span></b></td>
+<td><b>{{ day.day }}</b></td>
 {% for item in day.meals %}
 <td>
 <b>{{ item.food.name }}</b>
@@ -173,10 +169,12 @@ html,body{overflow-y:auto !important;height:auto !important}
 </table>
 </div>
 </div>
+
 <footer class="footer">
 <p>Designed &amp; Developed</p>
 <p><b>by Dhanunjay</b></p>
 </footer>
+
 </main></div>
 <script>
 function showDay(day){
