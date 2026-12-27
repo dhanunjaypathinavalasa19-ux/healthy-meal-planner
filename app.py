@@ -1,4 +1,10 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, send_file
+from io import BytesIO
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+
+LAST_PLAN = None
+LAST_SELECTED = None
 
 app = Flask(__name__)
 AGE_GROUPS = ["1-3 Years", "4-8 Years", "9-13 Years", "14-18 Years", "19-25 Years"]
@@ -344,7 +350,68 @@ def plan_page():
     selected["avg_fiber"] = round(sum(d["fiber"] for d in plan) / len(plan))
     selected["protein_gap"] = max(0, protein_target - selected["avg_protein"])
     selected["fiber_gap"] = max(0, selected["fiber_target"] - selected["avg_fiber"])
+    global LAST_PLAN, LAST_SELECTED
+    LAST_PLAN, LAST_SELECTED = plan, selected
     return render_template("plan.html", age_groups=AGE_GROUPS, plan=plan, selected=selected)
+
+@app.route("/download")
+def download_excel():
+    if not LAST_PLAN:
+        return "First plan generate cheyyandi", 400
+    wb = Workbook()
+    green = PatternFill("solid", fgColor="1B7A43")
+    light = PatternFill("solid", fgColor="E8F5E9")
+    white_bold = Font(bold=True, color="FFFFFF")
+    bold = Font(bold=True)
+    thin = Border(*[Side(style="thin", color="BDBDBD")] * 4)
+    wrap = Alignment(wrap_text=True, vertical="center")
+
+    ws = wb.active
+    ws.title = "Weekly Plan"
+    ws.merge_cells("A1:G1")
+    ws["A1"] = "Weekly Food Plan"
+    ws["A1"].font = Font(bold=True, size=16, color="1B7A43")
+    ws["A2"] = f"{LAST_SELECTED['age_group']} | {LAST_SELECTED['food_type']} | {LAST_SELECTED['preference']}"
+    headers = ["Day", "Breakfast", "Lunch", "Evening Snack", "Dinner", "Protein (g)", "Fiber (g)"]
+    for col, h in enumerate(headers, 1):
+        c = ws.cell(row=4, column=col, value=h)
+        c.font, c.fill, c.alignment, c.border = white_bold, green, wrap, thin
+    for r, day in enumerate(LAST_PLAN, 5):
+        values = [day["day"]] + [m["food"]["name"] for m in day["meals"]] + [day["protein"], day["fiber"]]
+        for col, v in enumerate(values, 1):
+            c = ws.cell(row=r, column=col, value=v)
+            c.alignment, c.border = wrap, thin
+            if col == 1:
+                c.font, c.fill = bold, light
+        ws.row_dimensions[r].height = 45
+    for col, w in zip("ABCDEFG", [14, 28, 28, 24, 28, 12, 12]):
+        ws.column_dimensions[col].width = w
+
+    ws2 = wb.create_sheet("Food Details")
+    headers2 = ["Day", "Meal", "Food", "Protein (g)", "Fiber (g)", "Time", "Ingredients", "Preparation", "Benefits", "Side Effects"]
+    for col, h in enumerate(headers2, 1):
+        c = ws2.cell(row=1, column=col, value=h)
+        c.font, c.fill, c.alignment, c.border = white_bold, green, wrap, thin
+    r = 2
+    for day in LAST_PLAN:
+        for m in day["meals"]:
+            f = m["food"]
+            values = [day["day"], m["meal"], f["name"], f["protein"], f["fiber"], f["time"],
+                      f["ingredients"], f["preparation"], f["benefits"], f["side_effects"]]
+            for col, v in enumerate(values, 1):
+                c = ws2.cell(row=r, column=col, value=v)
+                c.alignment, c.border = wrap, thin
+            ws2.row_dimensions[r].height = 60
+            r += 1
+    for col, w in zip("ABCDEFGHIJ", [13, 15, 30, 11, 11, 10, 45, 50, 35, 35]):
+        ws2.column_dimensions[col].width = w
+    ws2.freeze_panes = "A2"
+
+    output = BytesIO()
+    wb.save(output)
+    output.seek(0)
+    return send_file(output, as_attachment=True, download_name="weekly_food_plan.xlsx",
+                     mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 if __name__ == "__main__":
     app.run(debug=True)
