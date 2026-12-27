@@ -14,6 +14,8 @@ html,body{overflow-y:auto !important;height:auto !important}
 .plan-table details[open]{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,88vw);max-height:85vh;overflow-y:auto;background:white;border:2px solid #17406b;border-radius:16px;padding:16px;z-index:999;box-shadow:0 15px 45px rgba(0,0,0,.35);text-align:left;box-sizing:border-box}
 .plan-table details[open] summary{font-size:15px;margin-bottom:8px}
 .plan-table details[open] p{font-size:13px;line-height:1.6}
+.protein-box{background:linear-gradient(135deg,#eaf3ff,#eafff1);border:2px solid #17406b;border-radius:14px;padding:14px;margin-top:14px}
+.protein-box p{margin:6px 0}
 @media (max-width:768px){
   .sidebar{display:none !important}
   .layout{display:block !important}
@@ -48,6 +50,25 @@ html,body{overflow-y:auto !important;height:auto !important}
 <p><b>Food Type:</b> {{ selected.food_type }} | <b>Preference:</b> {{ selected.preference }}</p>
 <p><b>Portion:</b> {{ selected.rule.portion }} | <b>Spice:</b> {{ selected.rule.spice }} | <b>Texture:</b> {{ selected.rule.texture }}</p>
 <p><b>Focus:</b> {{ selected.rule.focus }}</p>
+
+<div class="protein-box">
+<p><b>💪 Daily Protein Target:</b> {{ selected.protein_target }}g</p>
+<p><b>🥗 This Plan Gives:</b> {{ selected.avg_protein }}g per day (average)</p>
+{% if selected.preference == "Modern / High Protein" and (selected.age_group == "14-18 Years" or selected.age_group == "19-25 Years") %}
+<p><b>⚖️ Your Weight:</b> {{ selected.weight }} kg | <b>Activity:</b> {{ selected.activity }}</p>
+{% endif %}
+{% if selected.protein_gap > 0 %}
+<p style="color:#b91c1c"><b>⚠️ Still Need:</b> {{ selected.protein_gap }}g more protein per day</p>
+{% if selected.food_type == "Non-Veg" %}
+<p>Add extra eggs, chicken, fish, milk or curd to reach your target.</p>
+{% else %}
+<p>Add extra paneer, sprouts, dal, milk, curd or soya to reach your target.</p>
+{% endif %}
+{% else %}
+<p style="color:green"><b>✅ Your protein target is covered in this plan.</b></p>
+{% endif %}
+</div>
+
 <div class="table-wrap" style="overflow-x:auto;margin-top:18px">
 <table class="plan-table">
 <colgroup>
