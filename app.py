@@ -366,7 +366,6 @@ def download_pdf():
     title_style = ParagraphStyle("title", fontName="Helvetica-Bold", fontSize=16, leading=20, spaceAfter=4, textColor=colors.HexColor("#17406b"))
     head_style = ParagraphStyle("head", fontName="Helvetica-Bold", fontSize=10, textColor=colors.white, alignment=1)
     cell = ParagraphStyle("cell", fontName="Helvetica", fontSize=9, leading=12)
-    small = ParagraphStyle("small", fontName="Helvetica", fontSize=8, leading=10)
     story = [Paragraph("Weekly Food Plan" if day == "All Days" else day + " Food Plan", title_style),
              Paragraph(f"{LAST_SELECTED['age_group']} | {LAST_SELECTED['food_type']} | {LAST_SELECTED['preference']}", cell),
              Spacer(1, 6*mm)]
@@ -380,15 +379,7 @@ def download_pdf():
         rows.append(row)
     table = Table(rows, colWidths=[28*mm,52*mm,52*mm,42*mm,52*mm,25*mm,25*mm], repeatRows=1)
     table.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#17406b")), ("GRID", (0,0), (-1,-1), 0.5, colors.HexColor("#dddddd")), ("VALIGN", (0,0), (-1,-1), "TOP"), ("TOPPADDING", (0,0), (-1,-1), 6), ("BOTTOMPADDING", (0,0), (-1,-1), 6)]))
-    story += [table, PageBreak(), Paragraph("Food Details", title_style), Spacer(1, 5*mm)]
-    rows2 = [[Paragraph(h, head_style) for h in ["Day","Meal","Food","Ingredients","Preparation","Benefits","Side Effects"]]]
-    for d in plan_data:
-        for m in d["meals"]:
-            f = m["food"]
-            rows2.append([Paragraph(x, small) for x in [d["day"], m["meal"], f["name"], f["ingredients"], f["preparation"], f["benefits"], f["side_effects"]]])
-    table2 = Table(rows2, colWidths=[24*mm,24*mm,38*mm,55*mm,60*mm,40*mm,35*mm], repeatRows=1)
-    table2.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#17406b")), ("GRID", (0,0), (-1,-1), 0.5, colors.HexColor("#dddddd")), ("VALIGN", (0,0), (-1,-1), "TOP"), ("TOPPADDING", (0,0), (-1,-1), 5), ("BOTTOMPADDING", (0,0), (-1,-1), 5)]))
-    story.append(table2)
+    story.append(table)
     doc.build(story)
     output.seek(0)
     name = "weekly_food_plan.pdf" if day == "All Days" else day.lower() + "_food_plan.pdf"
