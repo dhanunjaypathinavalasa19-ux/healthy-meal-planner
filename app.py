@@ -26,6 +26,7 @@ NORMAL_NONVEG = {
 "14-18 Years": {(1,0):"Eggs + Whole Wheat Bread",(2,1):"Rice + Chicken Curry",(3,1):"Rice + Fish Curry",(5,1):"Rice + Egg Curry",(6,0):"Vegetable Omelette + Dosa"},
 "19-25 Years": {(2,0):"Eggs + Whole Wheat Toast",(2,1):"Rice + Chicken Curry",(4,1):"Rice + Fish Curry",(5,1):"Rice + Egg Curry",(6,0):"Vegetable Omelette + Dosa"},
 }
+
 BUDGET_MENU = [
 ("Idli + Sambar","Rice + Dal + Vegetables","Banana","Chapati + Dal"),
 ("Ragi Porridge","Rice + Chana Curry","Guava","Vegetable Khichdi"),
@@ -89,7 +90,7 @@ INFO = {
 "papaya": (2,3,"5 mins","Papaya","Peel and cut soft papaya into pieces.","Good digestion and vitamins","Use ripe papaya"),
 }
 
-# Quantity for 9-13 Years. Age batti automatic ga maruthundhi.
+# Kothadhi: quantity, 9-13 Years base. Age batti maruthundhi.
 QTY = {
 "egg": [("Eggs",2,"pcs"),("Onion",0.5,""),("Tomato",1,""),("Oil",1,"tsp")],
 "omelette": [("Eggs",2,"pcs"),("Vegetables",0.5,"cup"),("Onion",0.5,""),("Oil",1,"tsp")],
@@ -127,20 +128,30 @@ AGE_FACTOR = {"1-3 Years":0.6,"4-8 Years":0.8,"9-13 Years":1.0,"14-18 Years":1.2
 DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
 MEALS = ["Breakfast","Lunch","Evening Snack","Dinner"]
 
+# Kothadhi: 1 1/2, 1/2 ala chupinchadaniki
 def format_qty(value):
     value = round(value * 4) / 4
     if value == int(value):
         return str(int(value))
     return str(value).replace("0.25","1/4").replace("0.5","1/2").replace("0.75","3/4").replace("1.25","1 1/4").replace("1.5","1 1/2").replace("1.75","1 3/4")
 
+# Kothadhi: pcs full number, cup fraction
 def ingredients_with_qty(key, factor):
+    import re
     items = QTY.get(key, [])
     parts = []
     for name, qty, unit in items:
-        if unit in ("g",):
+        if unit == "g":
             parts.append(name + " " + str(int(round(qty * factor / 10) * 10)) + unit)
         elif "/" in unit:
-            parts.append(name + " " + unit)
+            def scale(m):
+                num = int(m.group(1)) * factor
+                return str(max(1, round(num))) + m.group(2) if m.group(2) else format_qty(num)
+            scaled_unit = re.sub(r"(\d+)(\s*(?:pcs|slices))?", scale, unit)
+            main_qty = str(max(1, round(qty * factor))) if unit.startswith(("pcs", "slices")) else format_qty(qty * factor)
+            parts.append(name + " " + main_qty + " " + scaled_unit)
+        elif unit in ("pcs", "slices"):
+            parts.append(name + " " + str(max(1, round(qty * factor))) + " " + unit)
         else:
             parts.append(name + " " + format_qty(qty * factor) + (" " + unit if unit else ""))
     return ", ".join(parts)
