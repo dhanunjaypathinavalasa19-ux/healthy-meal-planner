@@ -12,69 +12,68 @@ RULES = {
 }
 
 NORMAL_MENU = {
-"1-3 Years": [("Idli + Curd","Dal Rice + Carrot","Banana","Vegetable Khichdi"),("Ragi Porridge","Rice + Spinach Dal","Soft Papaya","Soft Dosa + Sambar"),("Banana + Oats","Rice + Vegetable Dal","Curd","Curd Rice + Vegetables"),("Vegetable Upma","Rice + Moong Dal","Boiled Sweet Potato","Soft Chapati + Dal"),("Idli + Sambar","Rice + Pumpkin Dal","Milk","Vegetable Khichdi"),("Ragi Dosa","Rice + Curd + Vegetables","Soft Guava","Dal Rice"),("Oats + Milk","Rice + Vegetable Dal","Banana + Curd","Soft Vegetable Khichdi")],
-"4-8 Years": [("Idli + Sambar","Rice + Dal + Curd","Banana","Chapati + Paneer"),("Oats + Milk","Rice + Chana Curry","Guava","Dosa + Sambar"),("Vegetable Upma","Rice + Dal + Vegetables","Boiled Corn","Chapati + Dal"),("Pesarattu","Rice + Vegetables + Curd","Apple","Vegetable Khichdi"),("Ragi Dosa","Rice + Rajma","Roasted Peanuts","Chapati + Paneer"),("Poha","Rice + Sambar","Papaya","Idli + Dal"),("Dosa + Coconut Chutney","Rice + Paneer Curry","Seasonal Fruit","Chapati + Mixed Dal")],
+"1-3 Years": [("Idli + Curd","Dal Rice + Carrot","Banana","Vegetable Khichdi"),("Ragi Porridge","Rice + Spinach Dal","Soft Papaya","Soft Dosa + Sambar"),("Banana + Oats","Rice + Vegetable Dal","Curd","Curd Rice + Vegetables"),("Vegetable Upma","Rice + Moong Dal","Boiled Sweet Potato","Soft Chapati + Dal"),("Idli + Sambar","Rice + Pumpkin Dal","Milk","Vegetable Khichdi"),("Soft Ragi Dosa","Rice + Curd + Vegetables","Soft Guava","Dal Rice"),("Oats + Milk","Rice + Vegetable Dal","Banana + Curd","Soft Vegetable Khichdi")],
+"4-8 Years": [("Idli + Sambar","Rice + Dal + Curd","Banana","Chapati + Paneer"),("Oats + Milk","Rice + Chana Curry","Guava","Dosa + Sambar"),("Vegetable Upma","Rice + Dal + Vegetables","Boiled Corn","Chapati + Dal"),("Pesarattu","Rice + Vegetables + Curd","Apple","Vegetable Khichdi"),("Ragi Dosa","Rice + Rajma","Banana + Peanut Powder","Chapati + Paneer"),("Poha","Rice + Sambar","Papaya","Idli + Dal"),("Dosa + Coconut Chutney","Rice + Paneer Curry","Seasonal Fruit","Chapati + Mixed Dal")],
 "9-13 Years": [("Dosa + Sambar","Rice + Dal + Vegetables","Fruit + Curd","Chapati + Paneer"),("Oats + Milk","Rice + Rajma","Sprouts Chaat","Vegetable Dosa"),("Pesarattu + Curd","Rice + Dal + Vegetables","Banana + Nuts","Chapati + Dal"),("Idli + Sambar","Rice + Chana Curry","Sweet Potato","Paneer Rice"),("Vegetable Poha","Rice + Dal","Guava","Chapati + Vegetables"),("Ragi Dosa + Curd","Rice + Sambar","Boiled Corn","Vegetable Khichdi"),("Dosa + Chutney","Rice + Dal + Curd","Papaya","Chapati + Paneer")],
 "14-18 Years": [("Pesarattu + Curd","Rice + Dal + Vegetables","Fruit + Nuts","Chapati + Paneer"),("Whole Wheat Bread + Peanut Butter","Rice + Rajma","Sprouts Salad","Dosa + Sambar"),("Oats + Milk + Nuts","Rice + Dal","Banana","Chapati + Vegetables"),("Idli + Sambar","Rice + Paneer Curry","Boiled Corn","Vegetable Khichdi"),("Vegetable Upma","Rice + Chana Curry","Guava + Curd","Chapati + Dal"),("Ragi Dosa","Rice + Dal + Vegetables","Sweet Potato","Paneer Pulao"),("Vegetable Dosa","Rice + Dal + Vegetables","Seasonal Fruit","Chapati + Mixed Dal")],
 "19-25 Years": [("Oats + Milk + Nuts","Rice + Dal + Vegetables","Fruit","Chapati + Paneer"),("Pesarattu + Curd","Rice + Rajma + Curd","Sprouts Salad","Vegetable Dosa"),("Whole Wheat Toast + Peanut Butter","Rice + Dal","Guava","Chapati + Vegetables"),("Idli + Sambar","Rice + Chana Curry","Curd + Fruit","Paneer Pulao"),("Vegetable Poha","Rice + Dal","Roasted Chana","Chapati + Dal"),("Ragi Dosa","Rice + Dal + Vegetables","Sweet Potato","Vegetable Khichdi"),("Vegetable Dosa","Rice + Dal + Vegetables","Seasonal Fruit","Chapati + Mixed Dal")],
 }
 
 NORMAL_NONVEG = {
-"1-3 Years": {(1,1):"Rice + Soft Egg Curry",(3,1):"Rice + Chicken Soup Rice",(6,1):"Rice + Egg"},
-"4-8 Years": {(2,1):"Rice + Egg Curry",(4,3):"Chapati + Chicken Curry",(6,1):"Rice + Fish Curry"},
-"9-13 Years": {(0,0):"Eggs + Dosa",(2,1):"Rice + Egg Curry",(4,1):"Rice + Fish Curry",(6,0):"Vegetable Omelette + Dosa"},
-"14-18 Years": {(1,0):"Eggs + Whole Wheat Bread",(2,1):"Rice + Chicken Curry",(3,1):"Rice + Fish Curry",(5,1):"Rice + Egg Curry",(6,0):"Vegetable Omelette + Dosa"},
-"19-25 Years": {(2,0):"Eggs + Whole Wheat Toast",(2,1):"Rice + Chicken Curry",(4,1):"Rice + Fish Curry",(5,1):"Rice + Egg Curry",(6,0):"Vegetable Omelette + Dosa"},
+"1-3 Years": {(1,1):"Rice + Soft Egg Curry + Vegetables",(3,1):"Rice + Chicken Soup Rice + Vegetables",(6,1):"Rice + Egg + Vegetables"},
+"4-8 Years": {(2,1):"Rice + Egg Curry + Vegetables",(4,3):"Chapati + Chicken Curry + Vegetables",(6,1):"Rice + Fish Curry + Vegetables"},
+"9-13 Years": {(0,0):"Eggs + Dosa + Vegetables",(2,1):"Rice + Egg Curry + Vegetables",(4,1):"Rice + Fish Curry + Vegetables",(6,0):"Vegetable Omelette + Dosa"},
+"14-18 Years": {(1,0):"Eggs + Whole Wheat Bread + Fruit",(2,1):"Rice + Chicken Curry + Vegetables",(3,1):"Rice + Fish Curry + Vegetables",(5,1):"Rice + Egg Curry + Vegetables",(6,0):"Vegetable Omelette + Dosa"},
+"19-25 Years": {(2,0):"Eggs + Whole Wheat Toast + Fruit",(2,1):"Rice + Chicken Curry + Vegetables",(4,1):"Rice + Fish Curry + Vegetables",(5,1):"Rice + Egg Curry + Vegetables",(6,0):"Vegetable Omelette + Dosa"},
 }
 
 BUDGET_MENU = [
 ("Idli + Sambar","Rice + Dal + Vegetables","Banana","Chapati + Dal"),
 ("Ragi Porridge","Rice + Chana Curry","Guava","Vegetable Khichdi"),
-("Vegetable Upma","Rice + Sambar","Roasted Peanuts","Dosa + Sambar"),
+("Vegetable Upma","Rice + Sambar","Banana + Peanut Powder","Dosa + Sambar"),
 ("Pesarattu","Rice + Rajma","Boiled Corn","Chapati + Vegetables"),
 ("Poha","Rice + Moong Dal","Papaya","Idli + Dal"),
 ("Ragi Dosa","Rice + Vegetable Dal","Sweet Potato","Dal Rice + Vegetables"),
 ("Dosa + Chutney","Rice + Curd + Vegetables","Seasonal Fruit","Chapati + Mixed Dal"),
 ]
-BUDGET_NONVEG = {(2,1):"Rice + Egg Curry",(4,3):"Chapati + Egg Curry",(6,1):"Rice + Chicken Curry"}
+BUDGET_NONVEG = {(2,1):"Rice + Egg Curry + Vegetables",(4,3):"Chapati + Egg Curry + Vegetables",(6,1):"Rice + Chicken Curry + Vegetables"}
 
 HIGH_PROTEIN_MENU = [
-("Pesarattu + Curd","Rice + Rajma + Curd","Sprouts Salad","Chapati + Paneer"),
-("Oats + Milk + Nuts","Rice + Chana Curry + Curd","Paneer Cubes","Paneer Khichdi"),
+("Pesarattu + Curd","Rice + Rajma + Curd","Sprouts Salad","Chapati + Paneer + Vegetables"),
+("Oats + Milk + Nuts","Rice + Chana Curry + Curd","Paneer Cubes + Fruit","Paneer Khichdi"),
 ("Paneer Dosa","Paneer Rice + Dal","Roasted Chana","Chapati + Dal + Paneer"),
 ("Sprouts Upma","Rice + Dal + Paneer","Curd + Fruit","Vegetable Dosa + Paneer"),
 ("Idli + Sambar + Curd","Rice + Sambar + Curd","Sprouts Chaat","Chapati + Chana Curry"),
-("Ragi Dosa + Paneer","Paneer Pulao + Dal","Milk + Nuts","Paneer Pulao"),
+("Ragi Dosa + Paneer","Paneer Pulao + Dal","Milk + Nuts + Fruit","Paneer Pulao + Vegetables"),
 ("Whole Wheat Toast + Peanut Butter","Rice + Mixed Dal + Curd","Guava + Curd","Chapati + Rajma"),
 ]
 HIGH_PROTEIN_NONVEG = {
-(0,0):"Eggs + Dosa",(0,1):"Rice + Chicken Curry",(0,2):"Boiled Eggs",
-(1,1):"Rice + Egg Curry",(1,3):"Chapati + Chicken Curry",
-(2,0):"Vegetable Omelette + Toast",(2,1):"Rice + Fish Curry",(2,2):"Boiled Eggs",
-(3,1):"Rice + Chicken Curry",(3,3):"Chapati + Egg Curry",
-(4,0):"Eggs + Whole Wheat Bread",(4,1):"Rice + Fish Curry",
-(5,1):"Rice + Egg Curry",(5,2):"Boiled Eggs",(5,3):"Chapati + Chicken Curry",
-(6,0):"Vegetable Omelette + Dosa",(6,1):"Rice + Chicken Curry",
+(0,0):"Eggs + Dosa + Vegetables",(0,1):"Rice + Chicken Curry + Vegetables",(0,2):"Boiled Eggs + Fruit",
+(1,1):"Rice + Egg Curry + Vegetables",(1,3):"Chapati + Chicken Curry + Vegetables",
+(2,0):"Vegetable Omelette + Toast",(2,1):"Rice + Fish Curry + Vegetables",(2,2):"Boiled Eggs + Fruit",
+(3,1):"Rice + Chicken Curry + Vegetables",(3,3):"Chapati + Egg Curry + Vegetables",
+(4,0):"Eggs + Whole Wheat Bread + Fruit",(4,1):"Rice + Fish Curry + Vegetables",
+(5,1):"Rice + Egg Curry + Vegetables",(5,2):"Boiled Eggs + Fruit",(5,3):"Chapati + Chicken Curry + Vegetables",
+(6,0):"Vegetable Omelette + Dosa",(6,1):"Rice + Chicken Curry + Vegetables",
 }
 
-# Gym vallaki separate week menu
 GYM_VEG_MENU = [
-("Pesarattu + Curd","Rice + Soya Curry + Curd","Sprouts Salad","Chapati + Paneer"),
-("Oats + Milk + Nuts","Rice + Rajma + Curd","Paneer Cubes","Chapati + Soya Curry"),
-("Paneer Dosa","Paneer Rice + Dal","Roasted Chana","Chapati + Dal"),
+("Pesarattu + Curd","Rice + Soya Curry + Curd + Vegetables","Sprouts Salad","Chapati + Paneer + Vegetables"),
+("Oats + Milk + Nuts","Rice + Rajma + Curd","Paneer Cubes + Fruit","Chapati + Soya Curry + Vegetables"),
+("Paneer Dosa","Paneer Rice + Dal + Vegetables","Roasted Chana","Chapati + Dal + Vegetables"),
 ("Sprouts Upma","Rice + Dal + Paneer","Curd + Fruit","Vegetable Dosa + Paneer"),
-("Idli + Sambar + Curd","Rice + Soya Curry","Sprouts Chaat","Chapati + Chana Curry"),
-("Ragi Dosa + Paneer","Paneer Pulao + Dal","Milk + Nuts","Chapati + Rajma"),
-("Whole Wheat Toast + Peanut Butter","Rice + Mixed Dal + Curd","Sprouts Salad","Chapati + Soya Curry"),
+("Idli + Sambar + Curd","Rice + Soya Curry + Vegetables","Sprouts Chaat","Chapati + Chana Curry"),
+("Ragi Dosa + Paneer","Paneer Pulao + Dal","Milk + Nuts + Fruit","Chapati + Rajma"),
+("Whole Wheat Toast + Peanut Butter + Fruit","Rice + Mixed Dal + Curd","Sprouts Salad","Chapati + Soya Curry + Vegetables"),
 ]
 GYM_NONVEG_MENU = [
-("Eggs + Dosa","Rice + Chicken Curry","Boiled Eggs","Chapati + Paneer"),
-("Pesarattu + Curd","Rice + Fish Curry","Sprouts Salad","Chapati + Chicken Curry"),
-("Vegetable Omelette + Toast","Rice + Rajma + Curd","Milk + Nuts","Chapati + Egg Curry"),
-("Idli + Sambar + Curd","Rice + Chicken Curry","Paneer Cubes","Chapati + Dal + Paneer"),
-("Sprouts Upma","Rice + Fish Curry","Boiled Eggs","Paneer Khichdi"),
-("Ragi Dosa + Paneer","Rice + Chana Curry + Curd","Sprouts Chaat","Chapati + Chicken Curry"),
-("Whole Wheat Toast + Peanut Butter","Rice + Dal + Paneer","Guava + Curd","Chapati + Rajma"),
+("Eggs + Dosa + Vegetables","Rice + Chicken Curry + Vegetables","Boiled Eggs + Fruit","Chapati + Paneer + Vegetables"),
+("Pesarattu + Curd","Rice + Fish Curry + Vegetables","Sprouts Salad","Chapati + Chicken Curry + Vegetables"),
+("Vegetable Omelette + Toast","Rice + Rajma + Curd","Milk + Nuts + Fruit","Chapati + Egg Curry + Vegetables"),
+("Idli + Sambar + Curd","Rice + Chicken Curry + Vegetables","Paneer Cubes + Fruit","Chapati + Dal + Paneer"),
+("Sprouts Upma","Rice + Fish Curry + Vegetables","Boiled Eggs + Fruit","Paneer Khichdi"),
+("Ragi Dosa + Paneer","Rice + Chana Curry + Curd","Sprouts Chaat","Chapati + Chicken Curry + Vegetables"),
+("Whole Wheat Toast + Peanut Butter + Fruit","Rice + Dal + Paneer","Guava + Curd","Chapati + Rajma"),
 ]
 
 INFO = {
@@ -100,7 +99,7 @@ INFO = {
 "poha": ("12 mins","Wash poha and cook with onion and turmeric.","Light breakfast and iron","Do not soak poha long"),
 "peanuts": ("5 mins","Serve small quantity. Powder it for small kids.","Protein and healthy fats","Whole peanuts not safe for very small kids"),
 "bread": ("10 mins","Toast bread lightly and serve hot.","Energy and protein","Choose whole wheat bread"),
-"corn": ("15 mins","Boil corn well, add little salt and lemon.","Fiber and energy","Chew well"),
+"corn": ("15 mins","Boil corn well, add little salt and lemon. Mash it for small kids.","Fiber and energy","Chew well"),
 "sweet potato": ("20 mins","Boil till soft, peel and cut into pieces.","Energy, fiber and vitamin A","Too much may cause gas"),
 "banana": ("5 mins","Peel and cut into small soft pieces.","Energy and potassium","Avoid if cough is more"),
 "apple": ("5 mins","Wash and cut into small pieces.","Fiber and vitamins","Cut small for small kids"),
@@ -116,20 +115,20 @@ INFO = {
 }
 
 COMP = {
-"rice":(4,1),"dal":(9,5),"sambar":(6,4),"curd":(4,0),"idli":(4,2),"dosa":(4,2),
-"chapati":(6,4),"paneer":(14,3),"soya":(16,3),"egg":(12,0),"chicken":(22,1),"fish":(20,0),
-"rajma":(11,9),"chana":(11,9),"sprouts":(9,6),"pesarattu":(10,5),"oats":(5,4),
-"milk":(8,0),"nuts":(3,1),"banana":(1,3),"ragi":(5,4),"upma":(5,3),"poha":(5,3),
-"bread":(7,4),"peanut butter":(4,1),"vegetables":(2,3),"carrot":(1,2),
-"spinach":(2,2),"pumpkin":(1,2),"apple":(1,4),"fruit":(2,4),"guava":(2,5),
-"papaya":(2,3),"corn":(5,4),"sweet potato":(4,5),"peanuts":(7,3),
-"chutney":(1,2),"khichdi":(8,5),
+"rice":(4,1),"dal":(9,7),"sambar":(6,6),"curd":(4,0),"idli":(4,3),"dosa":(4,3),
+"chapati":(6,6),"paneer":(14,2),"soya":(16,4),"egg":(12,0),"chicken":(22,0),"fish":(20,0),
+"rajma":(11,9),"chana":(11,9),"sprouts":(9,7),"pesarattu":(10,7),"oats":(5,5),
+"milk":(8,0),"nuts":(3,2),"banana":(1,3),"ragi":(5,6),"upma":(5,4),"poha":(5,4),
+"bread":(7,6),"peanut butter":(4,2),"vegetables":(2,4),"carrot":(1,3),
+"spinach":(2,3),"pumpkin":(1,3),"apple":(1,4),"fruit":(2,4),"guava":(2,5),
+"papaya":(2,3),"corn":(5,5),"sweet potato":(4,6),"peanuts":(7,4),
+"chutney":(1,2),"khichdi":(8,7),
 }
 
 QTY = {
-"rice": [("Rice",1,"cup")],
-"dal": [("Dal",0.5,"cup"),("Onion",0.5,""),("Tomato",1,""),("Ghee",1,"tsp")],
-"sambar": [("Toor dal",0.5,"cup"),("Vegetables",0.5,"cup"),("Tamarind",1,"small piece")],
+"rice": [("Rice (cooked)",1,"cup")],
+"dal": [("Dal (cooked)",0.5,"cup"),("Onion",0.5,""),("Tomato",1,""),("Ghee",1,"tsp")],
+"sambar": [("Toor dal (cooked)",0.5,"cup"),("Vegetables",0.5,"cup"),("Tamarind",1,"small piece")],
 "curd": [("Curd",0.75,"cup")],
 "idli": [("Idli",3,"pcs"),("Idli batter (idli pindi)",1,"cup")],
 "dosa": [("Dosa",2,"pcs"),("Dosa batter (dosa pindi)",1,"cup"),("Oil",1,"tsp")],
@@ -139,8 +138,8 @@ QTY = {
 "egg": [("Eggs",2,"pcs"),("Onion",0.5,""),("Tomato",1,""),("Oil",1,"tsp")],
 "chicken": [("Chicken",150,"g"),("Onion",1,""),("Tomato",1,"")],
 "fish": [("Fish",150,"g"),("Tomato",1,""),("Onion",0.5,"")],
-"rajma": [("Rajma",0.75,"cup"),("Onion",0.5,""),("Tomato",1,"")],
-"chana": [("Chana",0.75,"cup"),("Onion",0.5,""),("Tomato",1,"")],
+"rajma": [("Rajma (cooked)",0.75,"cup"),("Onion",0.5,""),("Tomato",1,"")],
+"chana": [("Chana (cooked)",0.75,"cup"),("Onion",0.5,""),("Tomato",1,"")],
 "sprouts": [("Sprouts",1,"cup"),("Onion",0.5,""),("Tomato",0.5,""),("Lemon",0.5,"")],
 "pesarattu": [("Green moong",0.5,"cup"),("Ginger",1,"small piece")],
 "oats": [("Oats",0.5,"cup"),("Water/Milk",1,"cup")],
@@ -162,13 +161,14 @@ QTY = {
 "papaya": [("Papaya",1,"cup")],
 "corn": [("Sweet corn",1,"cup"),("Lemon",0.5,"")],
 "sweet potato": [("Sweet potato",1,"medium")],
-"peanuts": [("Roasted peanuts",2,"tbsp")],
+"peanuts": [("Peanut powder / roasted peanuts",2,"tbsp")],
 "chutney": [("Coconut/Tomato chutney",0.25,"cup")],
-"khichdi": [("Rice",0.5,"cup"),("Moong dal",0.25,"cup"),("Vegetables",0.5,"cup"),("Ghee",1,"tsp")],
+"khichdi": [("Rice (cooked)",0.5,"cup"),("Moong dal (cooked)",0.25,"cup"),("Vegetables",0.5,"cup"),("Ghee",1,"tsp")],
 }
 
 AGE_FACTOR = {"1-3 Years":0.5,"4-8 Years":0.7,"9-13 Years":1.0,"14-18 Years":1.3,"19-25 Years":1.5}
 PROTEIN_TARGET = {"1-3 Years":13,"4-8 Years":20,"9-13 Years":35,"14-18 Years":50,"19-25 Years":50}
+FIBER_TARGET = {"1-3 Years":14,"4-8 Years":18,"9-13 Years":24,"14-18 Years":28,"19-25 Years":30}
 MODERN_KIDS_TARGET = {"1-3 Years":16,"4-8 Years":26,"9-13 Years":45}
 DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
 MEALS = ["Breakfast","Lunch","Evening Snack","Dinner"]
@@ -201,7 +201,27 @@ def ingredients_with_qty(key, factor, name=""):
     return ", ".join(parts)
 
 def make_soft(name):
-    changes = {"Sprouts Salad":"Soft Moong Dal","Sprouts Chaat":"Soft Moong Dal","Sprouts Upma":"Soft Moong Dal Upma","Roasted Chana":"Soft Chana Mash","Roasted Peanuts":"Peanut Powder","Paneer Cubes":"Soft Paneer","Boiled Eggs":"Mashed Egg","Chicken Curry":"Chicken Soup Rice","Fish Curry":"Soft Fish Rice","Egg Curry":"Soft Egg Curry","Nuts":"Milk","Rajma":"Soft Rajma Mash"}
+    changes = {
+    "Whole Wheat Toast + Peanut Butter":"Soft Banana Oats",
+    "Eggs + Whole Wheat Bread + Fruit":"Mashed Egg + Soft Fruit",
+    "Vegetable Omelette + Toast":"Soft Egg + Soft Vegetables",
+    "Vegetable Omelette + Dosa":"Soft Egg + Soft Dosa",
+    "Oats + Milk + Nuts":"Oats + Milk",
+    "Milk + Nuts + Fruit":"Milk + Soft Fruit",
+    "Milk + Nuts":"Milk",
+    "Fruit + Nuts":"Soft Fruit + Curd",
+    "Banana + Nuts":"Banana + Curd",
+    "Paneer Cubes + Fruit":"Soft Paneer + Soft Fruit",
+    "Curd + Fruit":"Curd + Soft Fruit",
+    "Sprouts Salad":"Soft Moong Dal","Sprouts Chaat":"Soft Moong Dal",
+    "Sprouts Upma":"Soft Moong Dal Upma","Roasted Chana":"Soft Chana Mash",
+    "Chana Curry":"Soft Chana Mash","Paneer Cubes":"Soft Paneer",
+    "Boiled Eggs":"Mashed Egg","Chicken Curry":"Chicken Soup Rice",
+    "Fish Curry":"Soft Fish Rice","Egg Curry":"Soft Egg Curry",
+    "Boiled Corn":"Soft Corn Mash","Rajma":"Soft Rajma Mash",
+    "Seasonal Fruit":"Soft Seasonal Fruit","Pesarattu":"Soft Pesarattu",
+    "Poha":"Soft Poha","Guava":"Soft Guava","Ragi Dosa":"Soft Ragi Dosa",
+    "Nuts":"Milk"}
     for old, new in changes.items():
         name = name.replace(old, new)
     return name
@@ -226,6 +246,8 @@ def find_items(name):
             continue
         if key == "rice" and "khichdi" in n:
             continue
+        if key == "vegetables" and ("khichdi" in n or "upma" in n or "sambar" in n):
+            continue
         if key == "peanuts" and "peanut butter" in n:
             continue
         items.append(key)
@@ -241,8 +263,13 @@ def make_food(name, factor):
     ingredients = ", ".join(ingredients_with_qty(k, factor, name.lower()) for k in items)
     main = items[0]
     time, preparation, benefits, side = INFO.get(main, INFO["dal"])
+    preparations = []
+    for k in items[:2]:
+        text = INFO.get(k, INFO["dal"])[1]
+        if text not in preparations:
+            preparations.append(text)
     return {"name": name, "protein": round(protein * factor), "fiber": round(fiber * factor),
-    "time": time, "ingredients": ingredients, "preparation": preparation,
+    "time": time, "ingredients": ingredients, "preparation": " ".join(preparations),
     "benefits": benefits, "side_effects": side}
 
 @app.route("/")
@@ -269,13 +296,11 @@ def plan_page():
     if preference == "Modern / High Protein":
         if age_group in MODERN_KIDS_TARGET:
             protein_target = MODERN_KIDS_TARGET[age_group]
-            factor = factor * 1.1
         elif activity == "Gym / Muscle Build":
             protein_target = round(weight * 1.7)
         else:
             protein_target = round(weight * 1.2)
 
-    # Modhati food names anni teesukovali, tarvatha quantity decide cheyyali
     week_names = []
     for day_no in range(7):
         day_names = []
@@ -299,14 +324,13 @@ def plan_page():
             day_names.append(food_name)
         week_names.append(day_names)
 
-    # Modern adult ki quantity weight target batti. Anchana kaadhu.
-    if preference == "Modern / High Protein" and is_adult:
+    if preference == "Modern / High Protein":
         avg_base = sum(base_protein(n) for day in week_names for n in day) / 7
-        factor = min(max(protein_target / avg_base, 1.0), 2.2)
+        factor = min(max(protein_target / avg_base, 0.35), 2.2)
 
     selected = {"age_group": age_group, "food_type": food_type, "preference": preference,
     "activity": activity, "weight": weight, "protein_target": protein_target,
-    "rule": RULES[age_group]}
+    "fiber_target": FIBER_TARGET[age_group], "rule": RULES[age_group]}
     plan = []
     for day_no, day_name in enumerate(DAYS):
         meals = []
@@ -317,7 +341,9 @@ def plan_page():
         "fiber": sum(m["food"]["fiber"] for m in meals)})
 
     selected["avg_protein"] = round(sum(d["protein"] for d in plan) / len(plan))
+    selected["avg_fiber"] = round(sum(d["fiber"] for d in plan) / len(plan))
     selected["protein_gap"] = max(0, protein_target - selected["avg_protein"])
+    selected["fiber_gap"] = max(0, selected["fiber_target"] - selected["avg_fiber"])
     return render_template("plan.html", age_groups=AGE_GROUPS, plan=plan, selected=selected)
 
 if __name__ == "__main__":
