@@ -16,6 +16,12 @@ html,body{overflow-y:auto !important;height:auto !important}
 .plan-table details[open] p{font-size:13px;line-height:1.6}
 .protein-box{background:linear-gradient(135deg,#eaf3ff,#eafff1);border:2px solid #17406b;border-radius:14px;padding:14px;margin-top:14px}
 .protein-box p{margin:6px 0}
+.day-btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.day-btn{padding:9px 15px;border:2px solid #17406b;background:white;color:#17406b;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px}
+.day-btn.active{background:#17406b;color:white}
+.download-btn{display:inline-block;margin:14px 0 4px;padding:12px 20px;background:#15803d;color:white;border-radius:10px;text-decoration:none;font-weight:700}
+.footer{text-align:center;padding:22px 10px 28px;color:#17406b}
+.footer p{margin:3px 0}
 @media (max-width:768px){
   .sidebar{display:none !important}
   .layout{display:block !important}
@@ -29,6 +35,7 @@ html,body{overflow-y:auto !important;height:auto !important}
   .plan-table td{padding:6px 3px;word-wrap:break-word;overflow-wrap:break-word}
   .plan-table td p{font-size:10px;margin:4px 0}
   .plan-table summary{font-size:11px}
+  .day-btn{padding:7px 11px;font-size:12px}
 }
 </style>
 </head><body>
@@ -69,6 +76,19 @@ html,body{overflow-y:auto !important;height:auto !important}
 {% endif %}
 </div>
 
+<a class="download-btn" href="/download">⬇️ Download Excel</a>
+
+<div class="day-btns">
+<button class="day-btn active" onclick="showDay('All',this)">All Days</button>
+<button class="day-btn" onclick="showDay('Mon',this)">Mon</button>
+<button class="day-btn" onclick="showDay('Tue',this)">Tue</button>
+<button class="day-btn" onclick="showDay('Wed',this)">Wed</button>
+<button class="day-btn" onclick="showDay('Thu',this)">Thu</button>
+<button class="day-btn" onclick="showDay('Fri',this)">Fri</button>
+<button class="day-btn" onclick="showDay('Sat',this)">Sat</button>
+<button class="day-btn" onclick="showDay('Sun',this)">Sun</button>
+</div>
+
 <div class="table-wrap" style="overflow-x:auto;margin-top:18px">
 <table class="plan-table">
 <colgroup>
@@ -78,7 +98,7 @@ html,body{overflow-y:auto !important;height:auto !important}
 <th>Day</th><th>Breakfast</th><th>Lunch</th><th>Snack</th><th>Dinner</th><th>Total Protein</th><th>Total Fiber</th>
 </tr>
 {% for day in plan %}
-<tr style="vertical-align:top">
+<tr class="day-row" data-day="{{ day.day }}" style="vertical-align:top">
 <td><b>{{ day.day }}</b></td>
 {% for item in day.meals %}
 <td>
@@ -149,8 +169,25 @@ html,body{overflow-y:auto !important;height:auto !important}
 </table>
 </div>
 </div>
+
+<footer class="footer">
+<p>Designed &amp; Developed</p>
+<p><b>by Dhanunjay</b></p>
+</footer>
+
 </main></div>
 <script>
+function showDay(day, btn){
+  document.querySelectorAll('.day-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('.day-row').forEach(function(row){
+    if(day === 'All' || row.dataset.day.startsWith(day)){
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+}
 document.addEventListener('click', function(e){
   document.querySelectorAll('details[open]').forEach(function(d){
     if(!d.contains(e.target)){ d.removeAttribute('open'); }
