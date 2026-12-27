@@ -16,10 +16,9 @@ html,body{overflow-y:auto !important;height:auto !important}
 .plan-table details[open] p{font-size:13px;line-height:1.6}
 .protein-box{background:linear-gradient(135deg,#eaf3ff,#eafff1);border:2px solid #17406b;border-radius:14px;padding:14px;margin-top:14px}
 .protein-box p{margin:6px 0}
-.day-btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
-.day-btn{padding:9px 15px;border:2px solid #17406b;background:white;color:#17406b;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px}
-.day-btn.active{background:#17406b;color:white}
-.download-btn{display:inline-block;margin:14px 0 4px;padding:12px 20px;background:#15803d;color:white;border-radius:10px;text-decoration:none;font-weight:700}
+.day-select{background:#17406b;color:white;padding:11px 16px;border:none;border-radius:10px;font-weight:700;font-size:15px;width:auto;cursor:pointer}
+.download-btn{display:inline-block;margin:14px 0 4px;padding:12px 20px;background:#2563eb;color:white;border-radius:10px;text-decoration:none;font-weight:700}
+#day-plan{scroll-margin-top:20px}
 .footer{text-align:center;padding:22px 10px 28px;color:#17406b}
 .footer p{margin:3px 0}
 @media (max-width:768px){
@@ -35,7 +34,6 @@ html,body{overflow-y:auto !important;height:auto !important}
   .plan-table td{padding:6px 3px;word-wrap:break-word;overflow-wrap:break-word}
   .plan-table td p{font-size:10px;margin:4px 0}
   .plan-table summary{font-size:11px}
-  .day-btn{padding:7px 11px;font-size:12px}
 }
 </style>
 </head><body>
@@ -44,11 +42,12 @@ html,body{overflow-y:auto !important;height:auto !important}
 <h3>⭐ MENU</h3>
 <a href="/">🏠 Home - Dashboard</a>
 <a href="/">📅 Weekly Plan</a>
+<a href="#day-plan">📅 Day Plan</a>
 <a href="/">👧🧑 Age Groups</a>
 <a href="/">🥗 Veg / Non-Veg</a>
 <a href="/">💪 Protein & Fiber</a>
 <a href="/">✅ Benefits</a>
-<div class="side-bottom"><p>👤 Dhanunjay</p><p>📍 KPHB, Hyderabad</p></div>
+<div class="side-bottom"><p>🥗 Eat Healthy</p><p>💪 Stay Strong</p></div>
 </aside>
 <main class="main">
 <a href="/" style="display:inline-block;margin:15px 0;padding:10px 18px;background:#17406b;color:white;border-radius:10px;text-decoration:none;font-weight:700">⬅️ Back to Home</a>
@@ -76,18 +75,19 @@ html,body{overflow-y:auto !important;height:auto !important}
 {% endif %}
 </div>
 
-<a class="download-btn" href="/download">⬇️ Download Excel</a>
+<p id="day-plan" style="margin:16px 0 4px"><b>📅 Day Plan:</b>
+<select class="day-select" onchange="showDay(this.value)">
+<option value="All Days">All Days</option>
+<option value="Monday">Monday</option>
+<option value="Tuesday">Tuesday</option>
+<option value="Wednesday">Wednesday</option>
+<option value="Thursday">Thursday</option>
+<option value="Friday">Friday</option>
+<option value="Saturday">Saturday</option>
+<option value="Sunday">Sunday</option>
+</select></p>
 
-<div class="day-btns">
-<button class="day-btn active" onclick="showDay('All',this)">All Days</button>
-<button class="day-btn" onclick="showDay('Mon',this)">Mon</button>
-<button class="day-btn" onclick="showDay('Tue',this)">Tue</button>
-<button class="day-btn" onclick="showDay('Wed',this)">Wed</button>
-<button class="day-btn" onclick="showDay('Thu',this)">Thu</button>
-<button class="day-btn" onclick="showDay('Fri',this)">Fri</button>
-<button class="day-btn" onclick="showDay('Sat',this)">Sat</button>
-<button class="day-btn" onclick="showDay('Sun',this)">Sun</button>
-</div>
+<a id="downloadBtn" class="download-btn" href="/download-pdf?day=All%20Days">⬇️ Download PDF</a>
 
 <div class="table-wrap" style="overflow-x:auto;margin-top:18px">
 <table class="plan-table">
@@ -177,16 +177,11 @@ html,body{overflow-y:auto !important;height:auto !important}
 
 </main></div>
 <script>
-function showDay(day, btn){
-  document.querySelectorAll('.day-btn').forEach(function(b){ b.classList.remove('active'); });
-  btn.classList.add('active');
+function showDay(day){
   document.querySelectorAll('.day-row').forEach(function(row){
-    if(day === 'All' || row.dataset.day.startsWith(day)){
-      row.style.display = '';
-    } else {
-      row.style.display = 'none';
-    }
+    row.style.display = (day === 'All Days' || row.dataset.day === day) ? '' : 'none';
   });
+  document.getElementById('downloadBtn').href = '/download-pdf?day=' + encodeURIComponent(day);
 }
 document.addEventListener('click', function(e){
   document.querySelectorAll('details[open]').forEach(function(d){
