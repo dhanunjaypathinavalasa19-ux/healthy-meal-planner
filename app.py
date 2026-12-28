@@ -7,7 +7,7 @@ from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
+from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer, PageBreak
 
 LAST_PLAN = None
 LAST_SELECTED = None
@@ -129,7 +129,6 @@ def make_soft(name):
     changes = {"Whole Wheat Toast + Peanut Butter":"Soft Banana Oats","Eggs + Whole Wheat Bread + Fruit":"Mashed Egg + Soft Fruit","Vegetable Omelette + Toast":"Soft Egg + Soft Vegetables","Vegetable Omelette + Dosa":"Soft Egg + Soft Dosa","Oats + Milk + Nuts":"Oats + Milk","Milk + Nuts + Fruit":"Milk + Soft Fruit","Milk + Nuts":"Milk","Fruit + Nuts":"Soft Fruit + Curd","Banana + Nuts":"Banana + Curd","Paneer Cubes + Fruit":"Soft Paneer + Soft Fruit","Curd + Fruit":"Curd + Soft Fruit","Sprouts Salad":"Soft Moong Dal","Sprouts Chaat":"Soft Moong Dal","Sprouts Upma":"Soft Moong Dal Upma","Roasted Chana":"Soft Chana Mash","Chana Curry":"Soft Chana Mash","Paneer Cubes":"Soft Paneer","Boiled Eggs":"Mashed Egg","Chicken Curry":"Chicken Soup Rice","Fish Curry":"Soft Fish Rice","Egg Curry":"Soft Egg Curry","Boiled Corn":"Soft Corn Mash","Rajma":"Soft Rajma Mash","Seasonal Fruit":"Soft Seasonal Fruit","Pesarattu":"Soft Pesarattu","Poha":"Soft Poha","Guava":"Soft Guava","Ragi Dosa":"Soft Ragi Dosa","Nuts":"Milk"}
     for old, new in changes.items(): name = name.replace(old, new)
     return name
-
 def find_items(name):
     n = name.lower()
     checks = [("chicken","chicken"),("fish","fish"),("omelette","egg"),("egg","egg"),("paneer","paneer"),("soya","soya"),("pesarattu","pesarattu"),("sprouts","sprouts"),("rajma","rajma"),("chana","chana"),("khichdi","khichdi"),("idli","idli"),("ragi","ragi"),("dosa","dosa"),("chapati","chapati"),("oats","oats"),("upma","upma"),("poha","poha"),("bread","bread"),("toast","bread"),("peanut butter","peanut butter"),("peanut","peanuts"),("sambar","sambar"),("dal","dal"),("rice","rice"),("pulao","rice"),("curd","curd"),("milk","milk"),("nuts","nuts"),("banana","banana"),("apple","apple"),("mango","mango"),("orange","orange"),("guava","guava"),("papaya","papaya"),("corn","corn"),("sweet potato","sweet potato"),("carrot","carrot"),("spinach","spinach"),("pumpkin","pumpkin"),("vegetable","vegetables"),("fruit","fruit"),("chutney","chutney")]
@@ -279,7 +278,6 @@ def plan_page():
     global LAST_PLAN, LAST_SELECTED
     LAST_PLAN, LAST_SELECTED = plan, selected
     return render_template("plan.html", age_groups=AGE_GROUPS, plan=plan, selected=selected)
-
 @app.route("/download-pdf")
 def download_pdf():
     if not LAST_PLAN: return "First plan generate cheyyandi", 400
@@ -303,6 +301,20 @@ def download_pdf():
     table = Table(rows, colWidths=[24*mm,44*mm,44*mm,38*mm,44*mm,24*mm,22*mm,22*mm], repeatRows=1)
     table.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#17406b")), ("GRID", (0,0), (-1,-1), 0.5, colors.HexColor("#dddddd")), ("VALIGN", (0,0), (-1,-1), "TOP"), ("TOPPADDING", (0,0), (-1,-1), 6), ("BOTTOMPADDING", (0,0), (-1,-1), 6)]))
     story.append(table)
+    story.append(PageBreak())
+    story.append(Paragraph("Food Details - Preparation & Benefits", title_style))
+    story.append(Spacer(1, 4*mm))
+    detail_rows = [[Paragraph(h, head_style) for h in ["Day","Meal","Food","Preparation","Benefits"]]]
+    seen = set()
+    for d in plan_data:
+        for m in d["meals"]:
+            f = m["food"]
+            if f["name"] in seen: continue
+            seen.add(f["name"])
+            detail_rows.append([Paragraph(d["day"], cell), Paragraph(m["meal"], cell), Paragraph("<b>" + f["name"] + "</b>", cell), Paragraph(f["preparation"], cell), Paragraph(f["benefits"], cell)])
+    detail_table = Table(detail_rows, colWidths=[24*mm,28*mm,55*mm,85*mm,85*mm], repeatRows=1)
+    detail_table.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#17406b")), ("GRID", (0,0), (-1,-1), 0.5, colors.HexColor("#dddddd")), ("VALIGN", (0,0), (-1,-1), "TOP"), ("TOPPADDING", (0,0), (-1,-1), 6), ("BOTTOMPADDING", (0,0), (-1,-1), 6)]))
+    story.append(detail_table)
     if LAST_SELECTED.get("shopping"):
         story.append(Spacer(1, 8*mm)); story.append(Paragraph("Shopping List", title_style))
         shop_rows = [[Paragraph("<b>Item</b>", head_style), Paragraph("<b>Quantity</b>", head_style)]]
