@@ -41,32 +41,32 @@ button:hover { background: #255a91; }
 .benefits { color: #2e7d32; }
 .side { color: #c62828; }
 .total { text-align: center; background: #edf2ef; padding: 9px; border-radius: 9px; font-weight: 700; color: #102a43; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { word-break: break-word; }
 
-@media (max-width: 768px) {
-  .main { padding: 12px 6px !important; }
-  .card { padding: 12px 4px !important; }
-
-  table {
-    display: table !important;
-    width: 100% !important;
-    table-layout: fixed !important;
-    border-collapse: collapse !important;
-  }
-
-  table th, table td {
-    padding: 5px 3px !important;
-    font-size: 10px !important;
-    line-height: 1.3 !important;
-    vertical-align: top;
-    overflow-wrap: break-word;
-    word-break: break-word;
-  }
-
-  table th:nth-child(1), table td:nth-child(1) { width: 15% !important; font-weight: bold; }
-  table th:nth-child(2), table td:nth-child(2) { width: 19% !important; }
-  table th:nth-child(3), table td:nth-child(3) { width: 19% !important; }
-  table th:nth-child(4), table td:nth-child(4) { width: 14% !important; }
-  table th:nth-child(5), table td:nth-child(5) { width: 19% !important; }
-  table th:nth-child(6), table td:nth-child(6) { width: 7% !important; text-align: center; }
-  table th:nth-child(7), table td:nth-child(7) { width: 7% !important; text-align: center; }
+@media (max-width: 800px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; padding: 16px; }
+  .sidebar a { display: inline-block; margin: 2px; }
+  .side-bottom { margin-top: 14px; }
+  .main { width: 100%; padding: 14px; }
+  .hero { flex-direction: column; text-align: center; padding: 24px 16px; }
+  .hero h1 { font-size: 40px; }
+  .hero-icon { margin: 16px auto 0; }
+  .hero-imgs > img { width: 100%; max-width: 320px; height: 190px; }
+  .small-imgs { justify-content: center; }
+  .small-imgs img { width: 31%; height: 70px; }
+  .page-title { font-size: 20px; text-align: center; line-height: 1.4; }
+  .form-grid, .week-grid, .stats { grid-template-columns: 1fr; }
+  .card { padding: 16px; }
+  .details-title { font-size: 27px; }
+  select, button { font-size: 16px; padding: 13px; }
+  .meal p { font-size: 13.5px; }
+  .card { padding: 8px 4px; overflow: hidden; }
+  table { font-size: 9px; }
+  th { font-size: 8.5px; padding: 5px 2px; }
+  td { padding: 5px 2px; line-height: 1.25; }
+  th:nth-child(1), td:nth-child(1) { width: 9%; }
+  th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3), th:nth-child(4), td:nth-child(4), th:nth-child(5), td:nth-child(5) { width: 16.5%; }
+  th:nth-child(6), td:nth-child(6), th:nth-child(7), td:nth-child(7), th:nth-child(8), td:nth-child(8) { width: 8.3%; text-align: center; }
 }
