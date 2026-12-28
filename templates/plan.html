@@ -2,191 +2,92 @@
 <html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weekly Meal Plan</title>
+<title>{{ selected.plan_type }} - Meal Plan</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <style>
-html,body{overflow-y:auto !important;height:auto !important}
-.layout{height:auto !important}
-.main{overflow:visible !important;height:auto !important}
-.plan-table{width:100%;border-collapse:collapse;font-size:14px;min-width:1000px}
+html,body{overflow-y:auto !important;height:auto !important}.layout{height:auto !important}.main{overflow:visible !important;height:auto !important}
+.plan-table{width:100%;border-collapse:collapse;font-size:14px;min-width:1100px}
 .plan-table th,.plan-table td{padding:10px;border:1px solid #ddd}
 .plan-table details[open]{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,88vw);max-height:85vh;overflow-y:auto;background:white;border:2px solid #17406b;border-radius:16px;padding:16px;z-index:999;box-shadow:0 15px 45px rgba(0,0,0,.35);text-align:left;box-sizing:border-box}
-.plan-table details[open] summary{font-size:15px;margin-bottom:8px}
-.plan-table details[open] p{font-size:13px;line-height:1.6}
 .protein-box{background:linear-gradient(135deg,#eaf3ff,#eafff1);border:2px solid #17406b;border-radius:14px;padding:14px;margin-top:14px}
 .protein-box p{margin:6px 0}
 .day-select{background:#17406b;color:white;padding:11px 16px;border:none;border-radius:10px;font-weight:700;font-size:15px;width:auto;cursor:pointer}
-.download-btn{display:inline-block;margin:14px 0 4px;padding:12px 20px;background:#2563eb;color:white;border-radius:10px;text-decoration:none;font-weight:700}
-#day-plan{scroll-margin-top:20px}
-.footer{text-align:center;padding:22px 10px 28px;color:#17406b}
-.footer p{margin:3px 0}
-@media (max-width:768px){
-  .sidebar{display:none !important}
-  .layout{display:block !important}
-  .main{width:100% !important;padding:8px !important;box-sizing:border-box}
-  .card{padding:10px !important}
-  .card h2{font-size:20px}
-  .card p{font-size:13px}
-  .table-wrap{overflow-x:visible !important}
-  .plan-table{min-width:0 !important;width:100% !important;table-layout:fixed;font-size:11px;line-height:1.35}
-  .plan-table th{font-size:10px;padding:6px 3px;word-wrap:break-word}
-  .plan-table td{padding:6px 3px;word-wrap:break-word;overflow-wrap:break-word}
-  .plan-table td p{font-size:10px;margin:4px 0}
-  .plan-table summary{font-size:11px}
-}
-</style>
-</head><body>
-    <div class="layout">
-<aside class="sidebar">
-<h3>⭐ MENU</h3>
-<a href="/">🏠 Home - Dashboard</a>
-<a href="/">📅 Weekly Plan</a>
-<a href="#day-plan">📅 Day Plan</a>
-<a href="/">👧🧑 Age Groups</a>
-<a href="/">🥗 Veg / Non-Veg</a>
-<a href="/">💪 Protein & Fiber</a>
-<a href="/">✅ Benefits</a>
-<div class="side-bottom"><p>🥗 Eat Healthy</p><p>💪 Stay Strong</p></div>
-</aside>
+.download-btn{display:inline-block;margin:14px 8px 4px 0;padding:12px 20px;background:#2563eb;color:white;border-radius:10px;text-decoration:none;font-weight:700}
+.footer{text-align:center;padding:22px 10px 28px;color:#17406b}.footer p{margin:3px 0}
+@media(max-width:768px){.sidebar{display:none !important}.layout{display:block !important}.main{width:100% !important;padding:8px !important;box-sizing:border-box}.card{padding:10px !important}.card h2{font-size:20px}.card p{font-size:13px}.table-wrap{overflow-x:auto !important}.plan-table{min-width:900px !important;font-size:12px}}
+.sidebar{height:auto!important;min-height:100%}.layout{align-items:stretch}</style></head><body>
+<div class="layout">
+<aside class="sidebar"><h3>⭐ MENU</h3>
+<a href="/">🏠 Home - Dashboard</a><a href="/">📅 Day / Weekly Plan</a><a href="/">👧🧑 Age 1-75</a><a href="/">🥗 Veg / Non-Veg</a><a href="/">💪 Protein, Fiber & Calories</a><a href="/">✅ Benefits</a>
+<div class="side-bottom"><p>🥗 Eat Healthy</p><p>💪 Stay Strong</p></div></aside>
+
 <main class="main">
 <a href="/" style="display:inline-block;margin:15px 0;padding:10px 18px;background:#17406b;color:white;border-radius:10px;text-decoration:none;font-weight:700">⬅️ Back to Home</a>
 <div class="card">
-<h2>📅 Weekly Plan for {{ selected.age_group }}</h2>
-<p><b>Food Type:</b> {{ selected.food_type }} | <b>Preference:</b> {{ selected.preference }}</p>
+<h2>{% if selected.plan_type == "Day Plan" %}📅 {{ selected.day_name }} Plan{% else %}📅 Weekly Plan{% endif %} for Age {{ selected.age }} ({{ selected.gender }})</h2>
+<p><b>Food Type:</b> {{ selected.food_type }} | <b>Preference:</b> {{ selected.preference }} | <b>Activity:</b> {{ selected.activity }}</p>
+<p><b>Weight:</b> {% if selected.weight %}{{ selected.weight }} kg{% else %}Normal Plan{% endif %} | <b>Season:</b> {{ selected.season }} - {{ selected.season_fruit }}</p>
 <p><b>Portion:</b> {{ selected.rule.portion }} | <b>Spice:</b> {{ selected.rule.spice }} | <b>Texture:</b> {{ selected.rule.texture }}</p>
 <p><b>Focus:</b> {{ selected.rule.focus }}</p>
 
 <div class="protein-box">
-<p><b>💪 Daily Protein Target:</b> {{ selected.protein_target }}g</p>
-<p><b>🥗 This Plan Gives:</b> {{ selected.avg_protein }}g per day (average)</p>
-{% if selected.preference == "Modern / High Protein" and (selected.age_group == "14-18 Years" or selected.age_group == "19-25 Years") %}
-<p><b>⚖️ Your Weight:</b> {{ selected.weight }} kg | <b>Activity:</b> {{ selected.activity }}</p>
-{% endif %}
+<p><b>🔥 Daily Calories Target:</b> {{ selected.calories_target }} kcal | <b>This Plan:</b> {{ selected.avg_calories }} kcal</p>
+<p><b>💪 Daily Protein Target:</b> {{ selected.protein_target }}g | <b>This Plan:</b> {{ selected.avg_protein }}g</p>
+<p><b>🌾 Daily Fiber Target:</b> {{ selected.fiber_target }}g | <b>This Plan:</b> {{ selected.avg_fiber }}g</p>
 {% if selected.protein_gap > 0 %}
 <p style="color:#b91c1c"><b>⚠️ Still Need:</b> {{ selected.protein_gap }}g more protein per day</p>
-{% if selected.food_type == "Non-Veg" %}
-<p>Add extra eggs, chicken, fish, milk or curd to reach your target.</p>
-{% else %}
-<p>Add extra paneer, sprouts, dal, milk, curd or soya to reach your target.</p>
-{% endif %}
-{% else %}
-<p style="color:green"><b>✅ Your protein target is covered in this plan.</b></p>
-{% endif %}
+<p>{% if selected.food_type == "Non-Veg" %}Add extra eggs, chicken, fish, milk or curd.{% else %}Add extra paneer, sprouts, dal, milk, curd or soya.{% endif %}</p>
+{% else %}<p style="color:green"><b>✅ Your protein target is covered in this plan.</b></p>{% endif %}
 </div>
 
-<p id="day-plan" style="margin:16px 0 4px"><b>📅 Day Plan:</b>
+{% if selected.plan_type == "Week Plan" %}
+<p style="margin:16px 0 4px"><b>📅 Day Select:</b>
 <select class="day-select" onchange="showDay(this.value)">
-<option value="All Days">All Days</option>
-<option value="Monday">Monday</option>
-<option value="Tuesday">Tuesday</option>
-<option value="Wednesday">Wednesday</option>
-<option value="Thursday">Thursday</option>
-<option value="Friday">Friday</option>
-<option value="Saturday">Saturday</option>
-<option value="Sunday">Sunday</option>
+<option value="All Days">All Days</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
 </select></p>
+{% endif %}
 
-<a id="downloadBtn" class="download-btn" href="/download-pdf?day=All%20Days">⬇️ Download PDF</a>
+<a id="pdfBtn" class="download-btn" href="/download-pdf?day={% if selected.plan_type == 'Day Plan' %}{{ selected.day_name }}{% else %}All%20Days{% endif %}">⬇️ Download PDF</a>
+<a id="excelBtn" class="download-btn" href="/download?day={% if selected.plan_type == 'Day Plan' %}{{ selected.day_name }}{% else %}All%20Days{% endif %}">⬇️ Download Excel</a>
 
 <div class="table-wrap" style="overflow-x:auto;margin-top:18px">
 <table class="plan-table">
-<colgroup>
-<col style="width:11%"><col style="width:18%"><col style="width:18%"><col style="width:18%"><col style="width:18%"><col style="width:8.5%"><col style="width:8.5%">
-</colgroup>
-<tr style="background:#17406b;color:white">
-<th>Day</th><th>Breakfast</th><th>Lunch</th><th>Snack</th><th>Dinner</th><th>Total Protein</th><th>Total Fiber</th>
-</tr>
+<tr style="background:#17406b;color:white"><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Snack</th><th>Dinner</th><th>Total Calories</th><th>Total Protein</th><th>Total Fiber</th></tr>
 {% for day in plan %}
 <tr class="day-row" data-day="{{ day.day }}" style="vertical-align:top">
 <td><b>{{ day.day }}</b></td>
 {% for item in day.meals %}
-<td>
-<b>{{ item.food.name }}</b>
-<p>💪 Protein: {{ item.food.protein }}g<br>🌾 Fiber: {{ item.food.fiber }}g<br>⏰ Time: {{ item.food.time }}</p>
-<details>
-<summary style="cursor:pointer;color:#17406b;font-weight:700">Details</summary>
-{% set n = item.food.name|lower %}
-{% set e = '🍛' %}
-{% if 'banana' in n %}{% set e = '🍌' %}
-{% elif 'apple' in n %}{% set e = '🍎' %}
-{% elif 'mango' in n %}{% set e = '🥭' %}
-{% elif 'orange' in n %}{% set e = '🍊' %}
-{% elif 'papaya' in n %}{% set e = '🍈' %}
-{% elif 'grapes' in n %}{% set e = '🍇' %}
-{% elif 'watermelon' in n %}{% set e = '🍉' %}
-{% elif 'guava' in n or 'pear' in n %}{% set e = '🍐' %}
-{% elif 'fruit' in n %}{% set e = '🍎' %}
-{% elif 'chicken' in n %}{% set e = '🍗' %}
-{% elif 'egg' in n %}{% set e = '🥚' %}
-{% elif 'fish' in n or 'prawn' in n %}{% set e = '🐟' %}
-{% elif 'paneer' in n %}{% set e = '🧀' %}
-{% elif 'idli' in n %}{% set e = '🍛' %}
-{% elif 'dosa' in n or 'pesarattu' in n or 'uttapam' in n %}{% set e = '🥞' %}
-{% elif 'vada' in n or 'bonda' in n %}{% set e = '🍩' %}
-{% elif 'upma' in n or 'poha' in n or 'pongal' in n %}{% set e = '🍚' %}
-{% elif 'biryani' in n or 'pulao' in n %}{% set e = '🍛' %}
-{% elif 'lemon rice' in n %}{% set e = '🍋' %}
-{% elif 'tomato rice' in n %}{% set e = '🍅' %}
-{% elif 'curd rice' in n %}{% set e = '🍚' %}
-{% elif 'rice' in n or 'khichdi' in n or 'sangati' in n %}{% set e = '🍚' %}
-{% elif 'roti' in n or 'chapati' in n or 'phulka' in n or 'paratha' in n or 'puri' in n %}{% set e = '🫓' %}
-{% elif 'bread' in n %}{% set e = '🍞' %}
-{% elif 'sandwich' in n %}{% set e = '🥪' %}
-{% elif 'samosa' in n %}{% set e = '🥟' %}
-{% elif 'salad' in n %}{% set e = '🥗' %}
-{% elif 'soup' in n or 'sambar' in n or 'rasam' in n or 'dal' in n %}{% set e = '🍲' %}
-{% elif 'juice' in n or 'smoothie' in n %}{% set e = '🧃' %}
-{% elif 'buttermilk' in n or 'milk' in n or 'curd' in n or 'yogurt' in n or 'lassi' in n %}{% set e = '🥛' %}
-{% elif 'tea' in n or 'coffee' in n %}{% set e = '☕' %}
-{% elif 'peanut' in n or 'groundnut' in n or 'nuts' in n or 'almond' in n or 'cashew' in n %}{% set e = '🥜' %}
-{% elif 'sprout' in n %}{% set e = '🌱' %}
-{% elif 'chana' in n or 'rajma' in n or 'beans' in n or 'moong' in n or 'soya' in n %}{% set e = '🫘' %}
-{% elif 'corn' in n %}{% set e = '🌽' %}
-{% elif 'sweet potato' in n %}{% set e = '🍠' %}
-{% elif 'potato' in n %}{% set e = '🥔' %}
-{% elif 'carrot' in n %}{% set e = '🥕' %}
-{% elif 'cucumber' in n %}{% set e = '🥒' %}
-{% elif 'greens' in n or 'palak' in n or 'spinach' in n %}{% set e = '🥬' %}
-{% elif 'oats' in n or 'porridge' in n or 'java' in n or 'ragi' in n %}{% set e = '🥣' %}
-{% elif 'curry' in n or 'fry' in n or 'sabzi' in n %}{% set e = '🍛' %}
-{% endif %}
-<div style="text-align:center;background:linear-gradient(135deg,#eaf3ff,#fff4e0);border-radius:12px;padding:14px;margin:5px 0 12px">
-<span style="font-size:54px">{{ e }}</span><br>
-<b style="font-size:18px;color:#17406b">{{ item.food.name }}</b>
-</div>
+<td><b>{{ item.food.name }}</b>
+<p>🔥 Calories: {{ item.food.calories }} kcal<br>💪 Protein: {{ item.food.protein }}g<br>🌾 Fiber: {{ item.food.fiber }}g<br>⏰ Time: {{ item.food.time }}</p>
+<details><summary style="cursor:pointer;color:#17406b;font-weight:700">Details</summary>
+{% set n = item.food.name|lower %}{% set e = '🍛' %}
+{% if 'banana' in n %}{% set e='🍌' %}{% elif 'apple' in n %}{% set e='🍎' %}{% elif 'mango' in n %}{% set e='🥭' %}{% elif 'orange' in n %}{% set e='🍊' %}{% elif 'papaya' in n %}{% set e='🍈' %}{% elif 'guava' in n %}{% set e='🍐' %}{% elif 'fruit' in n %}{% set e='🍎' %}{% elif 'chicken' in n %}{% set e='🍗' %}{% elif 'egg' in n %}{% set e='🥚' %}{% elif 'fish' in n %}{% set e='🐟' %}{% elif 'paneer' in n %}{% set e='🧀' %}{% elif 'dosa' in n or 'pesarattu' in n %}{% set e='🥞' %}{% elif 'rice' in n or 'khichdi' in n or 'pulao' in n %}{% set e='🍚' %}{% elif 'chapati' in n %}{% set e='🫓' %}{% elif 'bread' in n or 'toast' in n %}{% set e='🍞' %}{% elif 'salad' in n %}{% set e='🥗' %}{% elif 'sambar' in n or 'dal' in n %}{% set e='🍲' %}{% elif 'milk' in n or 'curd' in n %}{% set e='🥛' %}{% elif 'peanut' in n or 'nuts' in n %}{% set e='🥜' %}{% elif 'sprout' in n %}{% set e='🌱' %}{% elif 'chana' in n or 'rajma' in n or 'soya' in n %}{% set e='🫘' %}{% elif 'corn' in n %}{% set e='🌽' %}{% elif 'sweet potato' in n %}{% set e='🍠' %}{% elif 'oats' in n or 'ragi' in n %}{% set e='🥣' %}{% endif %}
+<div style="text-align:center;background:linear-gradient(135deg,#eaf3ff,#fff4e0);border-radius:12px;padding:14px;margin:5px 0 12px"><span style="font-size:54px">{{ e }}</span><br><b style="font-size:18px;color:#17406b">{{ item.food.name }}</b></div>
+<p><b>🔥 Calories:</b> {{ item.food.calories }} kcal | <b>💪 Protein:</b> {{ item.food.protein }}g | <b>🌾 Fiber:</b> {{ item.food.fiber }}g</p>
 <p><b>🧺 Ingredients:</b><br>{{ item.food.ingredients }}</p>
 <p><b>👩‍🍳 Preparation:</b><br>{{ item.food.preparation }}</p>
 <p style="color:green"><b>✅ Benefits:</b><br>{{ item.food.benefits }}</p>
 <p style="color:#b91c1c"><b>⚠️ Side Effects:</b><br>{{ item.food.side_effects }}</p>
-</details>
-</td>
+</details></td>
 {% endfor %}
-<td><b>{{ day.protein }}g</b></td>
-<td><b>{{ day.fiber }}g</b></td>
+<td><b>{{ day.calories }} kcal</b></td><td><b>{{ day.protein }}g</b></td><td><b>{{ day.fiber }}g</b></td>
 </tr>
 {% endfor %}
-</table>
-</div>
-</div>
+</table></div></div>
 
-<footer class="footer">
-<p>Designed &amp; Developed</p>
-<p><b>by Dhanunjay</b></p>
-</footer>
-
+<div class="protein-box">
+<h3 style="margin:4px 0 12px;color:#17406b">🛒 {% if selected.plan_type == "Day Plan" %}{{ selected.day_name }}{% else %}Weekly{% endif %} Shopping List</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px">
+{% for item in selected.shopping %}<p style="background:white;border-radius:9px;padding:9px 11px;margin:0">✅ <b>{{ item.name }}</b> - {{ item.qty }}</p>{% endfor %}
+</div></div>
+<footer class="footer"><p>Designed &amp; Developed</p><p><b>by Dhanunjay</b></p></footer>
 </main></div>
 <script>
 function showDay(day){
-  document.querySelectorAll('.day-row').forEach(function(row){
-    row.style.display = (day === 'All Days' || row.dataset.day === day) ? '' : 'none';
-  });
-  document.getElementById('downloadBtn').href = '/download-pdf?day=' + encodeURIComponent(day);
+ document.querySelectorAll('.day-row').forEach(function(row){row.style.display=(day==='All Days'||row.dataset.day===day)?'':'none';});
+ document.getElementById('pdfBtn').href='/download-pdf?day='+encodeURIComponent(day);
+ document.getElementById('excelBtn').href='/download?day='+encodeURIComponent(day);
 }
-document.addEventListener('click', function(e){
-  document.querySelectorAll('details[open]').forEach(function(d){
-    if(!d.contains(e.target)){ d.removeAttribute('open'); }
-  });
-});
-</script>
-</body></html>
+document.addEventListener('click',function(e){document.querySelectorAll('details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+</script></body></html>

@@ -7,109 +7,49 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <style>
 html,body{overflow-y:auto !important;height:auto !important}
-.layout{height:auto !important}
-.main{overflow:visible !important;height:auto !important}
-#gymSection{display:none;gap:15px;margin-top:15px}
-#gymSection .box{flex:1}
-#gymSection input,#gymSection select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:15px;box-sizing:border-box}
-@media (max-width:768px){
-*{box-sizing:border-box !important}
-html,body{overflow-x:hidden !important;width:100% !important}
-.layout{display:block !important;width:100% !important}
-.sidebar{position:static !important;width:100% !important;height:auto !important;padding:15px !important}
-.sidebar a{display:inline-block !important;margin:5px !important}
-.side-bottom{position:static !important;margin-top:10px !important}
-.main{margin-left:0 !important;width:100% !important;padding:15px !important}
-.hero{display:block !important;width:100% !important}
-.hero h1{font-size:42px !important;line-height:1.1 !important}
-.hero-imgs,.hero-imgs img{width:100% !important;max-width:100% !important}
-.small-imgs{display:flex !important;gap:8px !important}
-.small-imgs img{width:32% !important}
-.page-title{font-size:22px !important;line-height:1.3 !important}
-.card{width:100% !important;padding:15px !important}
-.form-grid{display:block !important}
-.box{width:100% !important;margin-bottom:15px !important}
-select{width:100% !important}
-button{width:100% !important;padding:15px !important}
-#gymSection{flex-direction:column}
-}
-</style>
-</head><body>
+.layout{height:auto !important}.main{overflow:visible !important;height:auto !important}
+.box select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:15px;box-sizing:border-box;background:white}
+.icon{width:76px;height:76px;margin:0 auto;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;font-size:36px}
+.plan-btns{display:flex;gap:14px;margin-top:16px}.plan-btns button{flex:1}
+#dayBox{display:none;margin-top:14px}
+@media(max-width:768px){*{box-sizing:border-box !important}html,body{overflow-x:hidden !important}.layout{display:block !important}.sidebar{position:static !important;width:100% !important;height:auto !important;padding:15px !important}.sidebar a{display:inline-block !important;margin:5px !important}.main{margin-left:0 !important;width:100% !important;padding:15px !important}.hero{display:block !important}.hero h1{font-size:42px !important}.hero-imgs,.hero-imgs img{width:100% !important;max-width:100% !important}.small-imgs{display:flex !important;gap:8px !important}.small-imgs img{width:32% !important}.form-grid{display:block !important}.box{width:100% !important;margin-bottom:15px !important}.plan-btns{flex-direction:column}}
+</style></head><body>
 <div class="layout">
-<aside class="sidebar">
-<h3>⭐ MENU</h3>
-<a href="/">🏠 Home - Dashboard</a>
-<a href="#plan-form">📅 Weekly Plan</a>
-<a href="#plan-form">👧🧑 Age Groups</a>
-<a href="#plan-form">🥗 Veg / Non-Veg</a>
-<a href="#plan-form">💪 Protein & Fiber</a>
-<a href="#plan-form">✅ Benefits</a>
-<div class="side-bottom"><p>👤 Dhanunjay</p><p>📍 KPHB, Hyderabad</p></div>
+<aside class="sidebar"><h3>⭐ MENU</h3>
+<a href="/">🏠 Home - Dashboard</a><a href="#plan-form">📅 Day / Weekly Plan</a><a href="#plan-form">👧🧑 Age 1-75</a><a href="#plan-form">🥗 Veg / Non-Veg</a><a href="#plan-form">💪 Protein, Fiber & Calories</a><a href="#plan-form">✅ Benefits</a>
 </aside>
 <main class="main">
-<section class="hero">
-<div><h1>Healthy Meal<br>Planner</h1><div class="hero-icon">🥗</div></div>
-<div class="hero-imgs">
-<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600" alt="Meal">
-<div class="small-imgs">
-<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400" alt="Salad">
-<img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400" alt="Food">
-<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400" alt="Bowl">
-</div></div>
-</section>
-<h2 class="page-title">Healthy Meal Planner for Kids, Teens & Young Adults</h2>
+<section class="hero"><div><h1>Healthy Meal<br>Planner</h1><div class="hero-icon">🥗</div></div>
+<div class="hero-imgs"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600" alt="Meal">
+<div class="small-imgs"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400"></div></div></section>
+<h2 class="page-title">Healthy Meal Planner</h2>
 <form method="POST" action="/plan" class="card" id="plan-form">
 <h2 class="details-title">Choose Your Meal Plan</h2>
 <div class="form-grid">
-<div class="box pink">
-<img src="https://www.grsa.com.br/wp-content/uploads/2025/11/alimentacao-e-desempenho-escolar-relacao.jpg" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid white">
-<label style="margin-top:12px">Age Group</label>
-<select name="age_group" id="ageGroup">{% for age in age_groups %}<option>{{ age }}</option>{% endfor %}</select>
+<div class="box pink"><img src="https://www.grsa.com.br/wp-content/uploads/2025/11/alimentacao-e-desempenho-escolar-relacao.jpg" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid white"><label style="margin-top:12px">Age</label>
+<select name="age" id="age">{% for a in range(1,76) %}<option value="{{a}}" {% if a==10 %}selected{% endif %}>{{a}} Years</option>{% endfor %}</select></div>
+<div class="box green"><div class="icon"><svg width="44" height="34" viewBox="0 0 44 34"><circle cx="13" cy="9" r="6" fill="#1f2937"/><path d="M3 32c0-7 4-11 10-11s10 4 10 11z" fill="#1f2937"/><circle cx="32" cy="9" r="6" fill="#1f2937"/><path d="M25 6c0-4 14-4 14 0l1 10h-4l-1-7h-6l-1 7h-4z" fill="#1f2937"/><path d="M22 32c0-7 4-11 10-11s10 4 10 11z" fill="#1f2937"/></svg></div><label style="margin-top:12px">Gender</label>
+<select name="gender"><option>Male</option><option>Female</option></select></div>
+<div class="box purple"><div class="icon">⚖️</div><label style="margin-top:12px">Weight (Optional)</label>
+<select name="weight" id="weight"><option value="">Normal Plan</option></select></div>
+<div class="box green"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=300&fit=crop" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid white"><label style="margin-top:12px">Food Type</label>
+<select name="food_type"><option>Veg</option><option>Non-Veg</option></select></div>
+<div class="box pink"><div class="icon">⭐</div><label style="margin-top:12px">Preference</label>
+<select name="preference"><option>Normal Healthy</option><option>Budget Friendly</option><option>Modern / High Protein</option></select></div>
+<div class="box purple"><div class="icon">💪</div><label style="margin-top:12px">Activity</label>
+<select name="activity"><option>Normal / Active</option><option>Active / Weight Loss</option><option>Gym / Muscle Build</option></select></div>
 </div>
-<div class="box green">
-<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=300&fit=crop" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid white">
-<label style="margin-top:12px">Food Type</label>
-<select name="food_type">
-<option>Veg</option>
-<option>Non-Veg</option>
-</select></div>
-<div class="box purple">
-<div style="width:76px;height:76px;margin:0 auto;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;font-size:36px">⭐</div>
-<label style="margin-top:12px">Preference</label>
-<select name="preference" id="preference">
-<option>Budget Friendly</option>
-<option>Normal Healthy</option>
-<option>Modern / High Protein</option>
-</select></div>
+<div class="box green" id="dayBox"><label>Select Day</label>
+<select name="day_name" id="dayName"><option value="">Select Day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+<button type="submit" name="plan_type" value="Day Plan" onclick="return checkDay()">📅 Generate Selected Day Plan</button></div>
+<div class="plan-btns">
+<button type="button" onclick="document.getElementById('dayBox').style.display='block'">📅 Generate Day Plan</button>
+<button type="submit" name="plan_type" value="Week Plan">📅 Generate Week Plan 🚀</button>
 </div>
-
-<div id="gymSection">
-<div class="box green">
-<div style="width:76px;height:76px;margin:0 auto;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;font-size:36px">⚖️</div>
-<label style="margin-top:12px">Your Weight (kg)</label>
-<input type="number" name="weight" value="60" min="30" max="120">
-</div>
-<div class="box purple">
-<div style="width:76px;height:76px;margin:0 auto;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;font-size:36px">💪</div>
-<label style="margin-top:12px">Activity</label>
-<select name="activity">
-<option>Active / Weight Loss</option>
-<option>Gym / Muscle Build</option>
-</select></div>
-</div>
-
-<button type="submit">Generate Weekly Plan 🚀</button>
-</form>
-</main></div>
+</form></main></div>
 <script>
-function toggleGym(){
-  var age = document.getElementById('ageGroup').value;
-  var pref = document.getElementById('preference').value;
-  var show = (pref === 'Modern / High Protein' && (age === '14-18 Years' || age === '19-25 Years'));
-  document.getElementById('gymSection').style.display = show ? 'flex' : 'none';
-}
-document.getElementById('ageGroup').addEventListener('change', toggleGym);
-document.getElementById('preference').addEventListener('change', toggleGym);
-toggleGym();
-</script>
-</body></html>
+function weightRange(age){if(age<=3)return[8,18];if(age<=8)return[14,35];if(age<=13)return[25,60];if(age<=18)return[35,90];if(age<=60)return[40,120];return[40,100];}
+function fillWeight(){var age=+document.getElementById('age').value,r=weightRange(age),w=document.getElementById('weight');w.innerHTML='<option value="">Normal Plan</option>';for(var i=r[0];i<=r[1];i+=2){var o=document.createElement('option');o.value=i;o.text=i+' kg';w.appendChild(o);}}
+function checkDay(){if(!document.getElementById('dayName').value){alert('Please select a day');return false;}return true;}
+document.getElementById('age').addEventListener('change',fillWeight);fillWeight();
+</script></body></html>
