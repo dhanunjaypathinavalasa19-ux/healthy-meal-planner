@@ -15,8 +15,9 @@ html,body{overflow-y:auto !important;height:auto !important}.layout{height:auto 
 .day-select{background:#17406b;color:white;padding:11px 16px;border:none;border-radius:10px;font-weight:700;font-size:15px;width:auto;cursor:pointer}
 .download-btn{display:inline-block;margin:14px 8px 4px 0;padding:12px 20px;background:#2563eb;color:white;border-radius:10px;text-decoration:none;font-weight:700}
 .footer{text-align:center;padding:22px 10px 28px;color:#17406b}.footer p{margin:3px 0}
-@media(max-width:768px){.sidebar{display:none !important}.layout{display:block !important}.main{width:100% !important;padding:8px !important;box-sizing:border-box}.card{padding:10px !important}.card h2{font-size:20px}.card p{font-size:13px}.table-wrap{overflow-x:auto !important}.plan-table{min-width:900px !important;font-size:12px}}
-.sidebar{height:auto!important;min-height:100%}.layout{align-items:stretch}</style></head><body>
+@media(max-width:768px){.sidebar{display:none !important}.layout{display:block !important}.main{width:100% !important;padding:8px !important;box-sizing:border-box}.card{padding:10px !important}.card h2{font-size:20px}.card p{font-size:13px}.table-wrap{overflow-x:hidden !important}.plan-table{min-width:0 !important;font-size:9px !important;table-layout:fixed}.plan-table th,.plan-table td{padding:5px 2px !important;word-break:break-word;line-height:1.25}}
+.sidebar{height:auto!important;min-height:100%}.layout{align-items:stretch}
+</style></head><body>
 <div class="layout">
 <aside class="sidebar"><h3>⭐ MENU</h3>
 <a href="/">🏠 Home - Dashboard</a><a href="/">📅 Day / Weekly Plan</a><a href="/">👧🧑 Age 1-75</a><a href="/">🥗 Veg / Non-Veg</a><a href="/">💪 Protein, Fiber & Calories</a><a href="/">✅ Benefits</a>
@@ -51,7 +52,7 @@ html,body{overflow-y:auto !important;height:auto !important}.layout{height:auto 
 <a id="pdfBtn" class="download-btn" href="/download-pdf?day={% if selected.plan_type == 'Day Plan' %}{{ selected.day_name }}{% else %}All%20Days{% endif %}">⬇️ Download PDF</a>
 <a id="excelBtn" class="download-btn" href="/download?day={% if selected.plan_type == 'Day Plan' %}{{ selected.day_name }}{% else %}All%20Days{% endif %}">⬇️ Download Excel</a>
 
-<div class="table-wrap" style="overflow-x:auto;margin-top:18px">
+<div class="table-wrap" style="overflow-x:hidden;margin-top:18px">
 <table class="plan-table">
 <tr style="background:#17406b;color:white"><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Snack</th><th>Dinner</th><th>Total Calories</th><th>Total Protein</th><th>Total Fiber</th></tr>
 {% for day in plan %}
